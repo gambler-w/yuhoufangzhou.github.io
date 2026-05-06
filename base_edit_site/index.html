@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>江西雨后方舟食品科技有限公司｜首页</title>
+  <meta name="description" content="绿色保鲜包装成果转化与应用对接平台首页，聚焦成果整合、需求识别、场景匹配、试用验证与合作连接。" />
+  <style>
+    :root{
+      --bg:#f5f8f2;
+      --bg-soft:#eef6eb;
+      --card:#ffffff;
+      --line:#dde8d7;
+      --text:#18311d;
+      --muted:#607365;
+      --primary:#4db11e;
+      --primary-dark:#2e7b0f;
+      --primary-soft:#eaf8e3;
+      --gold:#c7904a;
+      --gold-soft:#f5e2c7;
+      --shadow:0 18px 48px rgba(18,57,26,.08);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:16px;
+      --container:min(1220px, calc(100% - 32px));
+      --header-height:96px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(circle at left top, rgba(77,177,30,.11), transparent 26%),
+        radial-gradient(circle at right top, rgba(199,144,74,.10), transparent 22%),
+        linear-gradient(180deg,#f7fbf5 0%,#f3f7f0 48%,#f8fbf6 100%);
+      font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;
+      line-height:1.7;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:var(--container);margin:0 auto}
+    .anchor-section{scroll-margin-top:122px}
+
+    .topbar{background:#12351a;color:rgba(255,255,255,.82);font-size:13px}
+    .topbar-inner{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .site-header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(221,232,215,.95)
+    }
+    .header-inner{min-height:var(--header-height);display:flex;align-items:center;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-logo{width:68px;height:68px;object-fit:contain;flex:0 0 auto}
+    .brand-text{display:flex;flex-direction:column;min-width:0}
+    
+    /* 替换原本图片的文字样式 */
+    .brand-name-text {
+      font-size: 22px;
+      font-weight: 900;
+      color: #12351a;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .brand-sub{margin-top:4px;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+
+    .menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:14px;width:46px;height:46px;font-size:20px;cursor:pointer}
+    .nav{margin-left:auto;display:flex;align-items:center;gap:28px;position:relative}
+    .nav-item{position:relative;display:flex;align-items:center}
+    .nav a,
+    .nav .nav-trigger{
+      font-size:15px;
+      font-weight:700;
+      color:#37523b;
+      position:relative;
+      white-space:nowrap;
+      background:none;
+      border:none;
+      padding:0;
+      cursor:pointer;
+      font-family:inherit;
+    }
+    .nav a::after,
+    .nav .nav-trigger::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      width:0;
+      height:2px;
+      background:var(--primary);
+      transition:.22s ease;
+    }
+    .nav a:hover,
+    .nav .nav-trigger:hover,
+    .nav .nav-trigger.is-open,
+    .nav .nav-trigger.active{
+      color:var(--primary-dark);
+    }
+    .nav a:hover::after,
+    .nav a.active::after,
+    .nav .nav-trigger:hover::after,
+    .nav .nav-trigger.is-open::after,
+    .nav .nav-trigger.active::after{
+      width:100%;
+    }
+
+    .submenu{
+      position:absolute;
+      top:calc(100% + 22px);
+      left:-18px;
+      min-width:192px;
+      padding:10px;
+      border-radius:18px;
+      background:rgba(255,255,255,.98);
+      border:1px solid rgba(221,232,215,.98);
+      box-shadow:0 18px 42px rgba(18,57,26,.12);
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(10px);
+      transition:.22s ease;
+    }
+    .submenu a{
+      display:block;
+      padding:11px 14px;
+      border-radius:12px;
+      font-size:14px;
+      font-weight:700;
+      color:#37523b;
+    }
+    .submenu a::after{display:none}
+    .submenu a:hover{
+      background:#f5faf2;
+      color:var(--primary-dark);
+    }
+    .nav-item.has-dropdown:hover .submenu,
+    .nav-item.has-dropdown.open .submenu{
+      opacity:1;
+      visibility:visible;
+      transform:translateY(0);
+    }
+
+    .header-cta{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 18px;border-radius:14px;background:var(--primary);
+      color:#fff;font-weight:800;font-size:14px;box-shadow:var(--shadow)
+    }
+
+    /* ====== 新版首屏高级样式 ====== */
+    .hero{padding:26px 0 22px}
+    .hero-stage{
+      position:relative;
+      min-height:620px;
+      border-radius:34px;
+      overflow:hidden;
+      border:1px solid rgba(223,233,218,.96);
+      box-shadow:0 28px 70px rgba(17,55,24,.12);
+      background:#e5efdf;
+      isolation:isolate;
+    }
+    .hero-stage > img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      transform:scale(1.01);
+    }
+    /* 优化遮罩渐变：让图片展现更自然，文字区底色更通透实净 */
+    .hero-stage::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg, rgba(244,249,241,0.96) 0%, rgba(244,249,241,0.90) 35%, rgba(244,249,241,0.4) 65%, transparent 100%),
+        linear-gradient(180deg, rgba(255,255,255,0.05), transparent 60%);
+      z-index:1;
+    }
+    .hero-content{
+      position:relative;
+      z-index:2;
+      width:min(60%, 780px);
+      padding:72px 0 72px 58px;
+    }
+    /* 首屏加载依次飞入动画 */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-title{
+      margin:22px 0 16px;
+      font-size:56px;
+      line-height:1.15;
+      letter-spacing:-.02em;
+      color:#18311d;
+      font-weight:900;
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-title span {
+      display: inline-block;
+      margin-top: 8px;
+      color: #2e7b0f; 
+      background: linear-gradient(135deg, #2e7b0f, #57b319);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 24px rgba(77, 177, 30, 0.15);
+    }
+    .hero-subtitle{
+      margin:0;
+      font-size:18px;
+      color:#37523b;
+      max-width:540px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    }
+    .hero-actions{
+      display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;
+      opacity: 0;
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:14px 24px;border-radius:14px;border:1px solid transparent;
+      font-weight:800;font-size:15px;transition:all 0.3s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      background:linear-gradient(180deg,var(--primary),var(--primary-dark));
+      border-color:var(--primary-dark);
+      color:#fff;
+      box-shadow: 0 8px 24px rgba(77, 177, 30, 0.2);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 12px 32px rgba(77, 177, 30, 0.3);
+    }
+    /* 高级毛玻璃质感次级按钮 */
+    .btn-glass {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(10px);
+      border-color: rgba(255,255,255,0.9);
+      color: #17321b;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .btn-glass:hover {
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .hero-tags{
+      display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;
+      opacity: 0;
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+    }
+    /* 带有科技指示点的标签 */
+    .hero-tag{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:8px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.85);
+      border:1px solid rgba(77, 177, 30, 0.15);
+      color:#2e7b0f;
+      font-size:13px;
+      font-weight:700;
+      backdrop-filter:blur(8px);
+      box-shadow: 0 4px 12px rgba(18, 57, 26, 0.05);
+    }
+    .hero-tag::before {
+      content: "";
+      display: block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .section{padding:78px 0}
+    .section-tight{padding-top:34px}
+    .section-muted{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+    .section-tag{
+      display:inline-flex;padding:7px 12px;border-radius:999px;background:var(--primary-soft);
+      border:1px solid rgba(77,177,30,.14);color:var(--primary-dark);font-size:12px;font-weight:800;
+      margin-bottom:16px;
+    }
+    .section-head h2{margin:0 0 0;font-size:38px;line-height:1.16;color:#17321b;letter-spacing:-.02em}
+    .section-head p{margin:12px 0 0;color:var(--muted);max-width:760px;font-size:15px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+    .chip{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;color:#37523b}
+
+    /* ====== 关于我们 ====== */
+    .about-split { 
+      display: grid; 
+      grid-template-columns: 1fr 1.1fr; 
+      gap: 56px; 
+      align-items: center; 
+    }
+    .about-image { 
+      position: relative; 
+      border-radius: 28px; 
+      overflow: hidden; 
+      box-shadow: var(--shadow); 
+      border: 1px solid rgba(221,232,215,.95); 
+    }
+    .about-image img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: transform 0.6s ease; 
+      display: block; 
+    }
+    .about-image:hover img { 
+      transform: scale(1.04); 
+    }
+    .about-content h2 { 
+      margin: 0 0 20px; 
+      font-size: 36px; 
+      line-height: 1.3; 
+      color: #17321b; 
+      letter-spacing: -0.02em; 
+      font-weight: 800; 
+    }
+    .about-content p { 
+      font-size: 16px; 
+      color: #4f6454; 
+      line-height: 1.8; 
+      margin-bottom: 20px; 
+    }
+    .about-features { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 14px; 
+      margin-top: 32px; 
+    }
+    .about-feature { 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 8px; 
+      font-size: 14px; 
+      font-weight: 800; 
+      color: var(--primary-dark); 
+      background: var(--primary-soft); 
+      padding: 8px 16px; 
+      border-radius: 12px; 
+      border: 1px solid rgba(77,177,30,.12); 
+    }
+
+    /* ====== 品牌主张 ====== */
+    .vision-manifesto { max-width: 900px; margin: 0 auto; padding: 40px 0; }
+    .vision-headline { font-size: 38px; line-height: 1.4; color: #18311d; letter-spacing: -0.02em; margin-bottom: 48px; }
+    .vision-headline .highlight-gold { color: var(--gold); display: inline-block; margin-top: 8px; }
+    .vision-text-flow p { font-size: 17px; line-height: 1.8; color: #425847; margin-bottom: 24px; }
+    .vision-glass-card { background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(248,251,246,0.8)); border: 1px solid rgba(221,232,215,0.8); border-radius: 24px; padding: 40px; box-shadow: var(--shadow); margin: 48px 0; position: relative; overflow: hidden; }
+    .vision-glass-card::before { content: "”"; position: absolute; top: -20px; right: 20px; font-size: 140px; color: rgba(199,144,74,0.1); font-family: Georgia, serif; line-height: 1; }
+    .vision-glass-card h3 { font-size: 26px; color: #17321b; margin: 0 0 16px 0; }
+    .vision-glass-card p { font-size: 17px; line-height: 1.8; color: #425847; margin: 0; }
+    .vision-glass-card strong { color: var(--primary-dark); font-weight: 800; }
+    .vision-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 48px 0; }
+    .v-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 30px; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .v-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(18,57,26,.06); }
+    .v-card-kicker { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--bg-soft); color: var(--primary-dark); font-size: 13px; font-weight: 800; margin-bottom: 16px; }
+    .v-card p { margin: 0; font-size: 16px; color: #425847; line-height: 1.7; }
+    .vision-slogan { text-align: center; margin: 60px 0 40px; padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .vision-slogan h4 { font-size: 32px; color: #17321b; margin: 0 0 16px 0; line-height: 1.4; }
+    .vision-slogan p { font-size: 18px; color: var(--gold); font-weight: 700; margin: 0; }
+
+    /* ====== 平台支撑 ====== */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; margin-bottom: 48px; }
+    .stat-card {
+      background: #12351a; color: #fff; border-radius: 24px; padding: 40px 24px;
+      text-align: center; box-shadow: var(--shadow); position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-card::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at top right, rgba(199,144,74,0.18), transparent 65%);
+    }
+    .stat-num { font-size: 56px; font-weight: 900; color: var(--gold); line-height: 1; font-family: Impact, "Arial Black", sans-serif; margin-bottom: 12px; position: relative; z-index: 2; }
+    .stat-num span { font-size: 32px; margin-left: 4px; }
+    .stat-label { font-size: 16px; font-weight: 700; color: #fff; position: relative; z-index: 2; }
+    .stat-sub { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 8px; position: relative; z-index: 2; }
+
+    /* 顾问轮播模块 */
+    .support-title { font-size: 24px; font-weight: 800; color: #17321b; margin: 0 0 20px; display: flex; align-items: center; gap: 10px; }
+    .support-title::before { content: ""; display: block; width: 6px; height: 22px; background: var(--primary); border-radius: 4px; }
+    
+    .advisor-carousel-wrapper {
+      position: relative;
+      background: #fff; border: 1px solid var(--line); border-radius: 28px;
+      box-shadow: 0 16px 40px rgba(18,57,26,.05); overflow: hidden;
+      margin-bottom: 48px;
+    }
+    .advisor-track-container { overflow: hidden; width: 100%; }
+    .advisor-track { display: flex; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+    .advisor-slide { min-width: 100%; padding: 48px; display: flex; align-items: center; gap: 40px; box-sizing: border-box; }
+    .advisor-photo {
+      width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
+      flex-shrink: 0; border: 4px solid var(--bg-soft); box-shadow: 0 10px 24px rgba(0,0,0,.08);
+      background: #f0f0f0;
+    }
+    .advisor-info { flex: 1; }
+    .advisor-info h3 { margin: 0 0 12px 0; font-size: 26px; color: #17321b; display: flex; align-items: center; gap: 12px; }
+    .advisor-role {
+      font-size: 13px; font-weight: 800; color: #b67a35; background: var(--gold-soft);
+      padding: 4px 12px; border-radius: 999px; vertical-align: middle;
+    }
+    .advisor-info p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    
+    .carousel-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%; background: #fff;
+      border: 1px solid var(--line); box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      display: grid; place-items: center; cursor: pointer; color: #37523b;
+      font-size: 18px; font-weight: bold; transition: all 0.3s ease; z-index: 10;
+    }
+    .carousel-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); transform: translateY(-50%) scale(1.05); }
+    .carousel-btn.prev { left: 16px; }
+    .carousel-btn.next { right: 16px; }
+    
+    .carousel-dots { position: absolute; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #dde8d7; cursor: pointer; transition: 0.3s; }
+    .dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
+
+    /* 佐证图片画廊 */
+    .proof-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .proof-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 24px;
+      padding: 16px; transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer; position: relative;
+    }
+    .proof-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(18,57,26,.08); }
+    .proof-img-wrap {
+      width: 100%; height: 260px; border-radius: 16px; overflow: hidden;
+      background: #f9fbf8; border: 1px solid #edf3ea; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .proof-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .proof-card:hover .proof-img-wrap img { transform: scale(1.06); }
+    .proof-card h4 { margin: 0; font-size: 16px; color: #17321b; text-align: center; }
+    .proof-card p { margin: 6px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+    /* 滚动揭示动画效果 */
+    .reveal { opacity: 0; transform: translateY(35px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .stats-grid .stat-card:nth-child(2) { transition-delay: 0.1s; }
+    .stats-grid .stat-card:nth-child(3) { transition-delay: 0.2s; }
+    .proof-gallery .proof-card:nth-child(2) { transition-delay: 0.1s; }
+    .proof-gallery .proof-card:nth-child(3) { transition-delay: 0.2s; }
+
+    /* ====== 底部 ====== */
+    .footer{background:#12351a;color:rgba(255,255,255,.78);padding:42px 0 26px;margin-top:24px}
+    .footer-grid{display:grid;grid-template-columns:1.25fr .8fr .8fr .8fr;gap:20px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .footer-title{font-size:15px;color:#fff;font-weight:800;margin-bottom:12px}
+    .footer-text,.footer-list a{font-size:14px;color:rgba(255,255,255,.72)}
+    .footer-list{display:grid;gap:8px}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;font-size:13px;color:rgba(255,255,255,.58)}
+
+    /* ====== 响应式 ====== */
+    @media (max-width:1100px){
+      .footer-grid{grid-template-columns:1fr}
+      .hero-content{width:min(65%, 600px);padding-left:40px}
+      .hero-title{font-size:48px}
+    }
+    @media (max-width:920px){
+      .menu-toggle{display:inline-grid;place-items:center;margin-left:auto}
+      .nav{ display:none; position:absolute; left:16px;right:16px;top:86px; flex-direction:column;align-items:flex-start; background:rgba(255,255,255,.98); padding:16px;border:1px solid var(--line); border-radius:18px;box-shadow:var(--shadow) }
+      .nav.open{display:flex}
+      .nav-item{width:100%;display:block}
+      .nav a, .nav .nav-trigger{display:block;width:100%;text-align:left}
+      .submenu{ position:static; min-width:auto; margin-top:12px; padding:8px; opacity:1; visibility:visible; transform:none; display:none; box-shadow:none; border-radius:14px; background:#f8fbf6; }
+      .nav-item.has-dropdown.open .submenu{display:block}
+      .nav-item.has-dropdown:hover .submenu{display:none}
+      .header-inner{position:relative}
+      /* 文本标题适配 */
+      .brand-name-text{font-size:19px}
+      .hero-stage{min-height:540px}
+      .hero-content{width:min(76%, 620px);padding:40px 0 40px 28px}
+      .hero-title{font-size:40px}
+      .section-head{flex-direction:column;align-items:flex-start}
+      .chips{justify-content:flex-start}
+      
+      .about-split { grid-template-columns: 1fr; gap: 40px; }
+      .about-content h2 { font-size: 32px; }
+
+      .vision-headline {font-size: 30px;}
+      .vision-glass-card {padding: 30px 20px;}
+      .vision-slogan h4 {font-size: 26px;}
+
+      .stats-grid { grid-template-columns: 1fr; gap: 16px; }
+      .stat-card { padding: 32px 20px; }
+      .proof-gallery { grid-template-columns: 1fr; gap: 16px; }
+      .proof-img-wrap { height: 220px; }
+      .advisor-slide { flex-direction: column; text-align: center; padding: 40px 20px 60px; gap: 20px; }
+      .advisor-info h3 { justify-content: center; flex-direction: column; gap: 8px; }
+      .carousel-btn { display: none; }
+    }
+    @media (max-width:680px){
+      .topbar-inner{flex-direction:column;justify-content:center;padding:8px 0}
+      .hero-stage{min-height:560px}
+      .hero-stage::before{ background:linear-gradient(180deg, rgba(244,249,241,.96) 0%, rgba(244,249,241,.88) 38%, rgba(244,249,241,.25) 100%); }
+      .hero-content{ width:100%; padding:26px 20px 200px; }
+      .hero-title{font-size:34px}
+      .hero-subtitle{font-size:15px}
+      .vision-grid {grid-template-columns:1fr;}
+      .footer-bottom{flex-direction:column;align-items:flex-start}
+      .brand-logo{width:58px;height:58px}
+      /* 文本标题手机端适配 */
+      .brand-name-text{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>绿色保鲜包装成果转化与应用对接平台</div>
+      <div>让有价值的创新走出实验室，进入真实场景</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <img class="brand-logo" src="assets/logo.png" alt="雨后方舟 logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2QzZTNkMCIvPjwvc3ZnPg=='">
+        <div class="brand-text">
+          <div class="brand-name-text">江西雨后方舟食品科技有限公司</div>
+          <div class="brand-sub">GREEN PRESERVATION · TECHNOLOGY TRANSFORMATION · SCENE MATCHING</div>
+        </div>
+      </a>
+
+      <button class="menu-toggle" aria-label="切换菜单">☰</button>
+
+      <nav class="nav" id="navMenu">
+        <div class="nav-item has-dropdown">
+          <button class="nav-trigger active" type="button" id="homeTrigger" aria-expanded="false">首页</button>
+          <div class="submenu" aria-label="首页子菜单">
+            <a href="#brand-vision">品牌主张</a>
+            <a href="#about-us">关于我们</a>
+            <a href="#platform-intro">平台支撑</a>
+          </div>
+        </div>
+        <a href="services.html">成果与服务</a>
+        <a href="scenarios.html">应用场景</a>
+        <a href="cooperation.html">合作模式</a>
+        <a href="news.html">新闻动态</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 首屏板块 -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-stage">
+        <img src="assets/hero-reference.png" alt="可食可溶绿色包装首页主视觉" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2UyZWZkYSIvPjwvc3ZnPg=='">
+        
+        <div class="hero-content">
+          <h1 class="hero-title">让绿色保鲜包装成果，<br><span>走向真实场景</span></h1>
+          <p class="hero-subtitle">以可食可溶材料技术与绿色保鲜包装成果为基础，围绕展示、匹配、试用与转化，搭建面向 B 端客户的成果转化与应用对接平台。</p>
+          
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="services.html">查看成果与服务 <span style="margin-left: 4px;">→</span></a>
+            <a class="btn btn-glass" href="#platform-intro">了解平台实力</a>
+          </div>
+          
+          <div class="hero-tags">
+            <span class="hero-tag">可食 / 可溶材料</span>
+            <span class="hero-tag">绿色保鲜包装</span>
+            <span class="hero-tag">成果转化对接</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 品牌主张 -->
+  <section class="section section-tight anchor-section" id="brand-vision">
+    <div class="container">
+      <div class="vision-manifesto">
+        <span class="section-tag reveal">品牌主张</span>
+        
+        <h2 class="vision-headline reveal">
+          很多人看到果皮，想到的是废弃物；<br>
+          <span class="highlight-gold">而我们看到的，是一种尚未被充分利用的绿色资源。</span>
+        </h2>
+
+        <div class="vision-text-flow reveal">
+          <p>在绿色发展、资源再利用、食品减损和产业升级不断推进的当下，我们越来越清楚地意识到：市场需要的不只是更环保的包装，更需要能够真正进入应用场景、解决现实问题的绿色技术。与此同时，大量有价值的科研成果仍停留在实验室和论文里，难以跨过从研究到应用的那一步。</p>
+        </div>
+
+        <div class="vision-glass-card reveal">
+          <h3>雨后方舟，正是在这样的思考中出发。</h3>
+          <p>我们的起点，是对“变废为宝”的重新理解。果皮等天然来源材料，看似微小，却有机会成为绿色保鲜包装的重要原料；而一项项分散在实验室中的技术成果，也不该止步于理论验证，而应走向更广阔的产业场景。我们相信，<strong>真正有价值的创新，不只是被看见，更应该被使用。</strong></p>
+        </div>
+
+        <div class="vision-text-flow reveal">
+          <p>因此，我们以可食、可溶等绿色材料技术为基础，围绕保鲜包装这一现实需求，持续推动成果从研发端走向应用端。从最初的项目构想，到团队组建、技术研发、专利推进，再到企业合作洽谈与公司成立，我们一步步把“一个想法”变成“一个方向”，再把“一个方向”变成“一条正在发生的路径”。</p>
+          <p style="margin-top: 32px; font-weight: 700; color: #17321b;">这条路上，我们始终关注的不只是产品本身：</p>
+        </div>
+
+        <div class="vision-grid">
+          <div class="v-card reveal">
+            <span class="v-card-kicker">对上游而言</span>
+            <p>绿色材料的开发与应用，意味着农业副产物利用和资源价值重估。</p>
+          </div>
+          <div class="v-card reveal">
+            <span class="v-card-kicker">对企业而言</span>
+            <p>意味着更加符合绿色转型趋势的包装解决方案。</p>
+          </div>
+          <div class="v-card reveal">
+            <span class="v-card-kicker">对市场而言</span>
+            <p>意味着让保鲜、环保与应用效率不再彼此割裂。</p>
+          </div>
+          <div class="v-card reveal">
+            <span class="v-card-kicker">对社会而言</span>
+            <p>意味着让科技成果真正回应产业需求，也回应可持续发展的时代命题。</p>
+          </div>
+        </div>
+
+        <div class="vision-text-flow reveal" style="text-align: center; margin-top: 40px;">
+          <p>所以，雨后方舟想做的，从来不只是推出某一种包装材料。<br>我们更希望成为连接绿色技术成果与真实产业需求的桥梁，让好技术不再停在论文里，让绿色保鲜包装成果真正走向应用场景。</p>
+        </div>
+
+        <div class="vision-slogan reveal">
+          <h4>从“果皮”出发，但不止于果皮；<br>从“技术”出发，但不止于技术。</h4>
+          <p>GREEN PRESERVATION & TECHNOLOGY TRANSFORMATION</p>
+        </div>
+
+        <div class="vision-text-flow reveal" style="text-align: center;">
+          <p>我们期待用更扎实的成果转化、更清晰的场景对接和更长期的产业视角，<br>让绿色材料的价值，被更多人看见，也被真正用起来。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我们 (移动到平台支撑上方) -->
+  <section class="section anchor-section" id="about-us">
+    <div class="container">
+      <div class="about-split">
+        <div class="about-image reveal">
+          <img src="assets/实验室研发.png" alt="研发团队在实验室" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+        </div>
+        <div class="about-content reveal">
+          <span class="section-tag">关于我们</span>
+          <h2>连接科研与产业，<br>让绿色保鲜技术真正落地</h2>
+          <p>江西雨后方舟食品科技有限公司致力于绿色保鲜包装成果的转化与应用。我们深知，大量有价值的科研成果往往停留在实验室，难以跨越走向真实商业场景的鸿沟。</p>
+          <p>依托顶尖的食品科学产学研底盘与强大的专家智库，我们以可食、可溶等前沿天然材料技术为核心，搭建起连接“实验室”与“工厂端”的关键桥梁。从前期的需求诊断、场景匹配，到低成本的打样试用与方案验证，我们为企业提供科学、严谨、可落地的全链路闭环服务。</p>
+          <div class="about-features">
+            <div class="about-feature">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              科研成果转化
+            </div>
+            <div class="about-feature">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              产业应用对接
+            </div>
+            <div class="about-feature">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              绿色包装方案
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台支撑 -->
+  <section class="section section-muted anchor-section" id="platform-intro">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-tag">平台支撑</span>
+          <h2>扎实的产学研底盘与实体化保障</h2>
+          <p>依托顶尖高校的科研底蕴，我们凝聚了高规格的专家顾问矩阵，并在技术沉淀与物理空间的实体化落地中获得了确凿的保障。</p>
+        </div>
+      </div>
+
+      <!-- 高级感暗色数据卡片矩阵 -->
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-num">300<span>+</span></div>
+          <div class="stat-label">高水平SCI论文及专利</div>
+          <div class="stat-sub">团队深厚的技术积累与研发底气</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num">6<span>大</span></div>
+          <div class="stat-label">全球顶尖专家顾问矩阵</div>
+          <div class="stat-sub">涵盖技术、生产、商业与战略</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">企业实体与研发场地落地</div>
+          <div class="stat-sub">拥有合规合法的产研转化保障</div>
+        </div>
+      </div>
+
+      <!-- 顾问轮播互动区 -->
+      <h3 class="support-title reveal">顶尖专家智库矩阵</h3>
+      <div class="advisor-carousel-wrapper reveal">
+        <div class="advisor-track-container">
+          <div class="advisor-track" id="advisorTrack">
+            <!-- 顾问1：周磊 -->
+            <div class="advisor-slide">
+              <img src="assets/周磊.png" class="advisor-photo" alt="周磊" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+              <div class="advisor-info">
+                <h3>周磊 <span class="advisor-role">技术顾问</span></h3>
+                <p><strong>博士，副研究员，博士生导师。</strong>江西省主要学科学术和技术带头人（青年人才）。主持国家自然科学基金等国家级、省部级及横向项目10余项，以第一/通讯作者在 Food Chemistry 等国际顶级期刊发表 SCI 论文 28 篇，授权国家发明专利 6 件。研发成果已成功应用于多家企业，实现产后损耗率降低30%。</p>
+              </div>
+            </div>
+            <!-- 顾问2：陈军 -->
+            <div class="advisor-slide">
+              <img src="assets/陈军.png" class="advisor-photo" alt="陈军" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+              <div class="advisor-info">
+                <h3>陈军 <span class="advisor-role">生产顾问</span></h3>
+                <p><strong>博士，研究员，博士生导师，南昌大学食品学院副院长。</strong>主持国家级、省部级及重大横向课题 40 余项，发表 SCI 论文 140 余篇，授权国际专利 2 件、国家发明专利 14 件。研发成果广泛应用于食品工程领域，获省部级以上奖励 7 项，多项技术与装备实现产业化应用，显著提升生产效益。</p>
+              </div>
+            </div>
+            <!-- 顾问3：刘军平 -->
+            <div class="advisor-slide">
+              <img src="assets/刘军平.png" class="advisor-photo" alt="刘军平" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+              <div class="advisor-info">
+                <h3>刘军平 <span class="advisor-role">产品顾问</span></h3>
+                <p><strong>博士，副教授，硕士研究生导师。</strong>国家食品生产许可注册审查员，教育部学位论文评审专家，江西省科技特派员。主持省级项目3项，参与国家自然科学基金 4 项，在顶级期刊上发表 SCI 论文 20 余篇，获省科学技术奖自然科学二等奖，指导学生多次斩获国家级双创项目。</p>
+              </div>
+            </div>
+            <!-- 顾问4：戴涛涛 -->
+            <div class="advisor-slide">
+              <img src="assets/戴涛涛.png" class="advisor-photo" alt="戴涛涛" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+              <div class="advisor-info">
+                <h3>戴涛涛 <span class="advisor-role">企业顾问</span></h3>
+                <p><strong>博士，讲师，全球前 2% 顶尖科学家。</strong>江西省高层次创新领军青年人才，省科技副总。主持国家级、省部级项目 10 余项，发表 SCI 论文 123 篇。成功将植物蛋白改性、功能性包装等多项技术产业化，实现从基础研究到市场应用的完整技术转化。</p>
+              </div>
+            </div>
+            <!-- 顾问5：刘霞 -->
+            <div class="advisor-slide">
+              <img src="assets/刘霞.png" class="advisor-photo" alt="刘霞" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+              <div class="advisor-info">
+                <h3>刘霞 <span class="advisor-role">商业顾问</span></h3>
+                <p><strong>博士，中国科学院大学与荷兰格罗宁根大学双博士学位。</strong>研究方向为数字营销与个性化推荐算法。在顶级期刊发表多篇论文，具备国际化视野与跨文化合作经验，曾为瑞士健康科技企业提供个性化营销专题培训，擅长将前沿学术洞察转化为可落地的商业策略。</p>
+              </div>
+            </div>
+            <!-- 顾问6：刘伟 -->
+            <div class="advisor-slide">
+              <img src="assets/刘伟.png" class="advisor-photo" alt="刘伟" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+              <div class="advisor-info">
+                <h3>刘伟 <span class="advisor-role">战略顾问</span></h3>
+                <p><strong>博士，南昌大学食品学院教授、博士生导师。</strong>长期致力于食品高新技术与大分子改性前沿领域研究。承担国家 863 计划等重大科研项目十余项。在食品科学 TOP 期刊发表多篇高引论文。担任中国粮油学会食品加工学会理事，兼具学术前瞻力与产业洞察力，主导长期战略规划。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 轮播控制按钮 -->
+        <button class="carousel-btn prev" id="advPrev">❮</button>
+        <button class="carousel-btn next" id="advNext">❯</button>
+        <!-- 轮播指示点 -->
+        <div class="carousel-dots" id="advDots"></div>
+      </div>
+
+      <!-- 实体化佐证区 -->
+      <h3 class="support-title reveal" style="margin-top:64px;">实体化运营保障与落地佐证</h3>
+      <div class="proof-gallery">
+        <!-- 营业执照 -->
+        <div class="proof-card reveal">
+          <div class="proof-img-wrap">
+            <img src="assets/unnamed.jpg" alt="营业执照" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjgwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+          </div>
+          <h4>正式企业注册设立</h4>
+          <p>江西雨后方舟食品科技有限公司</p>
+        </div>
+        <!-- 场地说明 -->
+        <div class="proof-card reveal">
+          <div class="proof-img-wrap">
+            <img src="assets/场地情况说明.jpg" alt="场地情况说明" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjgwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+          </div>
+          <h4>物理产研空间入驻</h4>
+          <p>小蓝经济技术开发区实体研发场地</p>
+        </div>
+        <!-- 合同 -->
+        <div class="proof-card reveal">
+          <div class="proof-img-wrap">
+            <img src="assets/技术服务合同.jpg" alt="技术服务合同" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjgwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWRmM2VhIi8+PC9zdmc+'">
+          </div>
+          <h4>实质性技术转化合作</h4>
+          <p>正式签署技术服务合同明确转化链路</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">江西雨后方舟食品科技有限公司</div>
+          <div class="footer-text">聚焦绿色保鲜包装成果转化与场景应用，致力于让真正有价值的创新被看见、被验证、被应用。</div>
+        </div>
+        <div>
+          <div class="footer-title">核心栏目</div>
+          <div class="footer-list">
+            <a href="services.html">成果与服务</a>
+            <a href="scenarios.html">应用场景</a>
+            <a href="cooperation.html">合作模式</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">信息入口</div>
+          <div class="footer-list">
+            <a href="news.html">新闻动态</a>
+            <a href="contact.html">联系我们</a>
+            <a href="contact.html">合作咨询</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">当前阶段说明</div>
+          <div class="footer-text">本网站现阶段主要用于展示项目定位、成果方向与合作入口，部分内容属于样品验证与应用探索阶段。</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 江西雨后方舟食品科技有限公司</div>
+        <div>Homepage Demo for Sanchuang Competition &amp; Technology Transfer</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ========== 导航栏逻辑 ==========
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navMenu = document.getElementById('navMenu');
+    const homeMenu = document.querySelector('.nav-item.has-dropdown');
+    const homeTrigger = document.getElementById('homeTrigger');
+
+    menuToggle?.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    homeTrigger?.addEventListener('click', () => {
+      if (window.innerWidth <= 920) {
+        homeMenu.classList.toggle('open');
+        homeTrigger.classList.toggle('is-open');
+        homeTrigger.setAttribute('aria-expanded', homeMenu.classList.contains('open') ? 'true' : 'false');
+      }
+    });
+
+    document.querySelectorAll('.submenu a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        if (window.innerWidth <= 920) {
+          navMenu.classList.remove('open');
+          homeMenu.classList.remove('open');
+          homeTrigger.classList.remove('is-open');
+          homeTrigger.setAttribute('aria-expanded', 'false');
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (window.innerWidth > 920) return;
+      if (!homeMenu.contains(event.target) && !menuToggle.contains(event.target) && !navMenu.contains(event.target)) {
+        homeMenu.classList.remove('open');
+        homeTrigger.classList.remove('is-open');
+        homeTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // ========== 顾问阵列 轮播图逻辑 ==========
+    const track = document.getElementById('advisorTrack');
+    const slides = document.querySelectorAll('.advisor-slide');
+    const prevBtn = document.getElementById('advPrev');
+    const nextBtn = document.getElementById('advNext');
+    const dotsContainer = document.getElementById('advDots');
+    
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    // 动态生成小圆点
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if(i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.dot');
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[currentIndex].classList.add('active');
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateCarousel();
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateCarousel();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    });
+
+    // 可选：设置自动播放
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateCarousel();
+    }, 6000);
+
+
+    // ========== 滚动揭示动效 (Scroll Reveal) ==========
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -10% 0px', 
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target); 
+          }
+        });
+      }, observerOptions);
+
+      const revealElements = document.querySelectorAll('.reveal');
+      revealElements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

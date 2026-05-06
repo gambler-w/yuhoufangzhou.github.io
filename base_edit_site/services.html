@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>江西雨后方舟食品科技有限公司｜成果与服务</title>
+  <meta name="description" content="绿色保鲜包装成果整合、需求识别、场景匹配与试用验证服务介绍。" />
+  <link rel="stylesheet" href="site.css" />
+  
+  <!-- 页面专属高级样式 -->
+  <style>
+    /* === 注入与首页完全一致的全局变量与导航栏样式 === */
+    :root{
+      --bg:#f5f8f2;
+      --bg-soft:#eef6eb;
+      --card:#ffffff;
+      --line:#dde8d7;
+      --text:#18311d;
+      --muted:#607365;
+      --primary:#4db11e;
+      --primary-dark:#2e7b0f;
+      --primary-soft:#eaf8e3;
+      --gold:#c7904a;
+      --gold-soft:#f5e2c7;
+      --shadow:0 18px 48px rgba(18,57,26,.08);
+      --header-height:96px;
+    }
+    html { scroll-behavior: smooth; }
+
+    /* ====== 顶部与导航栏样式 ====== */
+    .topbar{background:#12351a;color:rgba(255,255,255,.82);font-size:13px}
+    .topbar-inner{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .site-header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(221,232,215,.95)
+    }
+    .header-inner{min-height:var(--header-height);display:flex;align-items:center;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-logo{width:68px;height:68px;object-fit:contain;flex:0 0 auto}
+    .brand-text{display:flex;flex-direction:column;min-width:0}
+    .brand-name-text {
+      font-size: 22px;
+      font-weight: 900;
+      color: #12351a;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .brand-sub{margin-top:4px;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+
+    .menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:14px;width:46px;height:46px;font-size:20px;cursor:pointer}
+    .nav{margin-left:auto;display:flex;align-items:center;gap:28px;position:relative}
+    .nav-item{position:relative;display:flex;align-items:center}
+    .nav a,
+    .nav .nav-trigger{
+      font-size:15px;
+      font-weight:700;
+      color:#37523b;
+      position:relative;
+      white-space:nowrap;
+      background:none;
+      border:none;
+      padding:0;
+      cursor:pointer;
+      font-family:inherit;
+    }
+    .nav a::after,
+    .nav .nav-trigger::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      width:0;
+      height:2px;
+      background:var(--primary);
+      transition:.22s ease;
+    }
+    .nav a:hover,
+    .nav .nav-trigger:hover,
+    .nav .nav-trigger.is-open,
+    .nav .nav-trigger.active{
+      color:var(--primary-dark);
+    }
+    .nav a:hover::after,
+    .nav a.active::after,
+    .nav .nav-trigger:hover::after,
+    .nav .nav-trigger.is-open::after,
+    .nav .nav-trigger.active::after{
+      width:100%;
+    }
+
+    .submenu{
+      position:absolute;
+      top:calc(100% + 22px);
+      left:-18px;
+      min-width:192px;
+      padding:10px;
+      border-radius:18px;
+      background:rgba(255,255,255,.98);
+      border:1px solid rgba(221,232,215,.98);
+      box-shadow:0 18px 42px rgba(18,57,26,.12);
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(10px);
+      transition:.22s ease;
+    }
+    .submenu a{
+      display:block;
+      padding:11px 14px;
+      border-radius:12px;
+      font-size:14px;
+      font-weight:700;
+      color:#37523b;
+    }
+    .submenu a::after{display:none}
+    .submenu a:hover{
+      background:#f5faf2;
+      color:var(--primary-dark);
+    }
+    .nav-item.has-dropdown:hover .submenu,
+    .nav-item.has-dropdown.open .submenu{
+      opacity:1;
+      visibility:visible;
+      transform:translateY(0);
+    }
+
+
+    /* === 核心产品模块样式 === */
+    .product-showcase { padding: 80px 0; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
+    .text-center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .text-center .section-desc { max-width: 640px; margin: 0 auto; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+    .product-card { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column; height: 100%; border: 1px solid #f1f5f9; position: relative; top: 0; text-decoration: none; }
+    .product-card:hover { box-shadow: 0 16px 32px rgba(87, 179, 25, 0.12); top: -8px; border-color: #dcefd0; }
+    .product-img-wrapper { width: 100%; padding-top: 75%; position: relative; overflow: hidden; background: #f8fafc; }
+    .product-img-wrapper img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .product-card:hover .product-img-wrapper img { transform: scale(1.08); }
+    .product-info { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; }
+    .product-title { font-size: 1.25rem; font-weight: 600; color: #1e293b; margin-bottom: 12px; line-height: 1.4; transition: color 0.3s ease; }
+    .product-card:hover .product-title { color: #57b319; }
+    .product-desc { font-size: 0.9rem; color: #64748b; line-height: 1.6; margin-bottom: 24px; flex-grow: 1; }
+    .consult-btn { display: inline-flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #f4f9f1; color: #57b319; border-radius: 8px; font-size: 0.95rem; font-weight: 600; transition: all 0.3s ease; }
+    .consult-btn .icon-arrow { transition: transform 0.3s ease; font-style: normal; }
+    .product-card:hover .consult-btn { background: #57b319; color: #ffffff; }
+    .product-card:hover .consult-btn .icon-arrow { transform: translateX(4px); }
+
+    /* === 强制居中组件 === */
+    .centered-head { position: relative; display: flex !important; justify-content: center !important; text-align: center; width: 100%; }
+    .centered-head > div:first-child { display: flex; flex-direction: column; align-items: center; }
+    .centered-head .section-desc { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .slider-head.centered-head .slider-controls { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+
+    /* === 高级身份选择器 === */
+    .identity-portal { padding: 60px 0; }
+    .identity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+    .identity-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 48px 32px; text-align: center; text-decoration: none; position: relative; top: 0; overflow: hidden; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column; align-items: center; }
+    .identity-card:hover { top: -12px; border-color: #57b319; box-shadow: 0 24px 48px rgba(87, 179, 25, 0.08); }
+    .identity-icon { width: 80px; height: 80px; border-radius: 50%; background: #f4f9f1; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; transition: all 0.5s ease; }
+    .identity-icon svg { width: 40px; height: 40px; fill: #57b319; transition: all 0.5s ease; }
+    .identity-card:hover .identity-icon { background: #57b319; transform: scale(1.1); }
+    .identity-card:hover .identity-icon svg { fill: #ffffff; }
+    .identity-title { font-size: 1.5rem; font-weight: 700; color: #1e293b; margin-bottom: 16px; transition: color 0.3s ease; }
+    .identity-card:hover .identity-title { color: #57b319; }
+    .identity-desc { font-size: 0.95rem; color: #64748b; line-height: 1.6; margin-bottom: 24px; }
+    .identity-action { margin-top: auto; font-weight: 600; color: #57b319; display: flex; align-items: center; opacity: 0; transform: translateY(15px); transition: all 0.4s ease; }
+    .identity-card:hover .identity-action { opacity: 1; transform: translateY(0); }
+    .identity-action span { margin-right: 6px; }
+
+    /* === 企业服务专属网格样式 === */
+    .target-section { scroll-margin-top: 100px; }
+    .enterprise-service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 48px; }
+    .ent-card { background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 32px; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .ent-card-image { width: 100%; height: 180px; border-radius: 12px; background: #f8fafc; border: 1px dashed #cbd5e1; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 0.95rem; font-weight: 500; transition: all 0.3s ease; overflow: hidden; }
+    .ent-card-image img { width: 100%; height: 100%; object-fit: cover; }
+    .ent-card:hover .ent-card-image { border-color: #57b319; background: #f4f9f1; color: #57b319; }
+    .ent-card::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 0; background: #57b319; transition: height 0.4s ease; }
+    .ent-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(87, 179, 25, 0.08); border-color: #dcefd0; }
+    .ent-card:hover::before { height: 100%; }
+    .ent-card-title { font-size: 1.35rem; font-weight: 700; color: #1e293b; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .ent-card-title-num { font-size: 0.95rem; color: #57b319; background: #f4f9f1; padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+    .ent-card-problem { font-size: 0.95rem; color: #854d0e; background: #fefce8; padding: 10px 14px; border-radius: 8px; margin-bottom: 20px; border-left: 3px solid #eab308; line-height: 1.5; }
+    .ent-feature-list { list-style: none; padding: 0; margin: 0 0 24px 0; flex-grow: 1; }
+    .ent-feature-list li { position: relative; padding-left: 18px; margin-bottom: 12px; font-size: 0.95rem; color: #475569; line-height: 1.5; }
+    .ent-feature-list li::before { content: "•"; position: absolute; left: 0; color: #57b319; font-weight: bold; font-size: 1.2rem; line-height: 1.2; }
+    .ent-feature-list strong { color: #1e293b; }
+    .ent-card-deliverable { background: #f8fafc; padding: 16px 20px; border-radius: 12px; border: 1px dashed #e2e8f0; margin-top: auto; }
+    .ent-card-deliverable-title { font-size: 0.85rem; font-weight: 600; color: #64748b; margin-bottom: 10px; letter-spacing: 0.5px; }
+    .ent-card-deliverable-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ent-card-deliverable-tags span { font-size: 0.85rem; color: #57b319; background: #f4f9f1; border: 1px solid #dcefd0; padding: 4px 10px; border-radius: 6px; font-weight: 500; }
+    .ent-card-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ent-card-link:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.ent-card-link * {
+  color: inherit;
+}
+    /* =========================================
+       科研服务区专属布局与动态样式 (统一绿色系)
+       ========================================= */
+    .research-split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(360px, .82fr);
+      gap: 56px;
+      align-items: stretch;
+      margin-top: 34px;
+    }
+    
+    /* 左侧动态信息框 */
+    .rs-dynamic-box {
+      position: relative;
+      padding: 34px 32px;
+      min-height: 660px;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(249,252,247,0.98) 100%);
+      border-radius: 28px;
+      border: 1px solid rgba(220,239,208,.95);
+      box-shadow: 0 24px 56px rgba(18,57,26,.08), inset 0 1px 0 rgba(255,255,255,.65);
+      overflow: hidden;
+      box-sizing: border-box;
+      backdrop-filter: blur(8px);
+    }
+    .rs-dynamic-box::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #57b319 0%, #8ad34e 48%, #dbeecf 100%);
+    }
+    .rs-dynamic-box::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -120px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(87,179,25,.10) 0%, rgba(87,179,25,0) 72%);
+      pointer-events: none;
+    }
+
+    /* 两个状态层的通用样式 */
+    .rs-state {
+      position: absolute;
+      top: 34px; left: 32px; right: 32px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rs-state.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      z-index: 10;
+    }
+    
+    /* 左侧跳转按钮 (统一绿色系) */
+    .rs-btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .rs-btn { display: inline-flex; align-items: center; padding: 8px 18px; background: #57b319; color: #ffffff; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: all 0.3s; }
+    .rs-btn:hover { background: #4a9e14; transform: translateY(-2px); box-shadow: 0 6px 12px rgba(87, 179, 25, 0.2); }
+    .rs-btn-outline { background: #f4f9f1; color: #57b319; border: 1px solid #dcefd0; }
+    .rs-btn-outline:hover { background: #57b319; color: #ffffff; }
+    .rs-stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(244,249,241,.95) 0%, rgba(255,255,255,.96) 100%);
+      border: 1px solid rgba(220,239,208,.95);
+      color: #57b319;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(87,179,25,.08);
+    }
+    .rs-stage-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #86d65a 0%, #57b319 100%);
+      box-shadow: 0 0 0 4px rgba(87,179,25,.10);
+      flex: 0 0 auto;
+    }
+    .rs-service-stack {
+      display: grid;
+      gap: 16px;
+    }
+    .rs-service-stack--two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+    .rs-service-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(248,250,252,.98) 100%);
+      border: 1px solid rgba(226,232,240,.95);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 14px 34px rgba(15,23,42,.04);
+      overflow: hidden;
+    }
+    .rs-service-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #57b319 0%, #9ad85d 100%);
+      opacity: .92;
+    }
+    .rs-service-card h4 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      color: #18311d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      padding-left: 6px;
+    }
+    .rs-service-card p {
+      margin: 0;
+      font-size: 0.90rem;
+      color: #5f6f67;
+      line-height: 1.72;
+      padding-left: 6px;
+    }
+    .rs-service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-left: 6px;
+    }
+    .rs-service-tags span {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbf4 100%);
+      border: 1px solid #dcefd0;
+      color: #4c8e24;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .rs-service-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      color: #64748b;
+      font-size: 0.9rem;
+      line-height: 1.68;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.78);
+    }
+    .rs-coming-panel {
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 20px;
+    }
+    .rs-coming-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      color: #5d745e;
+    }
+    .rs-coming-text::before {
+      content: "";
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.92) 34%, rgba(87,179,25,.10) 35%, rgba(87,179,25,.08) 58%, rgba(87,179,25,0) 59%),
+        linear-gradient(180deg, rgba(244,249,241,.92) 0%, rgba(255,255,255,.96) 100%);
+      border: 1px solid rgba(220,239,208,.95);
+      box-shadow: 0 18px 40px rgba(87,179,25,.12);
+    }
+    .rs-coming-title {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      color: #4c8e24;
+      text-indent: .16em;
+    }
+    .rs-coming-desc {
+      max-width: 360px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #718371;
+    }
+    .rs-node-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 70px;
+    }
+    .rs-coming-soon {
+      position: absolute;
+      left: calc(50% + 138px);
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,255,255,.98) 0%, rgba(244,249,241,.98) 100%);
+      border: 1px solid rgba(220,239,208,.95);
+      box-shadow: 0 12px 30px rgba(87, 179, 25, 0.10);
+      color: #698366;
+      font-size: 0.79rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .rs-coming-soon::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #8ed85e 0%, #57b319 100%);
+      box-shadow: 0 0 0 4px rgba(87,179,25,.10);
+      flex: 0 0 auto;
+    }
+    .rs-coming-soon::after {
+      content: "";
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      width: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(188,214,177,0) 0%, rgba(188,214,177,.9) 100%);
+      transform: translateY(-50%);
+    }
+
+    /* 右侧垂直时间线 */
+    .rs-timeline-container {
+      position: relative;
+      min-height: 740px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 18px 0;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(245,248,242,.92) 100%);
+      border: 1px solid rgba(220,232,215,.88);
+      box-shadow: 0 22px 54px rgba(18,57,26,.06), inset 0 1px 0 rgba(255,255,255,.65);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .rs-timeline-container::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 12%, rgba(87,179,25,.08) 0%, rgba(87,179,25,0) 26%),
+        radial-gradient(circle at 24% 86%, rgba(141,214,94,.10) 0%, rgba(141,214,94,0) 28%);
+      pointer-events: none;
+    }
+    .rs-timeline-track {
+      position: absolute;
+      top: 42px; bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #dcedd5 0%, #e8f1e3 36%, #edf3ea 100%);
+      z-index: 0;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.8);
+    }
+    .rs-timeline-items {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      position: relative;
+      width: 100%;
+      padding: 18px 24px;
+    }
+    .rs-node {
+      background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(247,250,245,.98) 100%);
+      border: 1px solid rgba(195,214,187,.92);
+      color: #4a5d4c;
+      font-weight: 800;
+      padding: 16px 34px;
+      border-radius: 999px;
+      width: 214px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      letter-spacing: .08em;
+      box-shadow: 0 12px 28px rgba(18,57,26,.05), inset 0 1px 0 rgba(255,255,255,.82);
+    }
+    .rs-node.highlighted {
+      border-color: #57b319;
+      color: #2e7b0f;
+      background: linear-gradient(180deg, #f8fff3 0%, #eef8e8 100%);
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 16px 34px rgba(87, 179, 25, 0.16);
+    }
+    .rs-arrow {
+      height: 54px;
+      width: 64px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rs-arrow::before {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(201,215,197,.1) 0%, rgba(169,191,162,.9) 22%, rgba(169,191,162,.9) 78%, rgba(201,215,197,.1) 100%);
+      transition: all 0.3s;
+    }
+    .rs-arrow::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid #92a59a;
+      border-bottom: 2px solid #92a59a;
+      transform: rotate(45deg);
+      background: rgba(255,255,255,.92);
+      padding: 2px;
+      border-radius: 2px;
+      box-shadow: 0 6px 14px rgba(18,57,26,.08);
+      transition: all 0.3s ease;
+    }
+    .rs-arrow.hovered::before,
+    .rs-arrow.locked::before {
+      background: linear-gradient(180deg, rgba(87,179,25,.12) 0%, rgba(87,179,25,.95) 22%, rgba(87,179,25,.95) 78%, rgba(87,179,25,.12) 100%);
+    }
+    .rs-arrow.hovered::after,
+    .rs-arrow.locked::after {
+      border-color: #57b319;
+      border-width: 3px;
+      width: 12px;
+      height: 12px;
+      background: rgba(248,255,243,.98);
+    }
+
+    /* 响应式保护 */
+    @media (max-width: 1024px) {
+      .product-grid, .identity-grid, .service-focus-grid { grid-template-columns: repeat(2, 1fr); }
+      .research-split-layout { grid-template-columns: 1fr; gap: 40px; }
+      .rs-dynamic-box, .rs-timeline-container { min-height: auto; }
+      .rs-service-stack--two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .rs-coming-soon {
+        position: static;
+        transform: none;
+        margin-left: 12px;
+      }
+      .rs-node-wrap {
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .rs-service-stack--two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 920px){
+      .menu-toggle{display:inline-grid;place-items:center;margin-left:auto}
+      .nav{ display:none; position:absolute; left:16px;right:16px;top:86px; flex-direction:column;align-items:flex-start; background:rgba(255,255,255,.98); padding:16px;border:1px solid var(--line); border-radius:18px;box-shadow:var(--shadow) }
+      .rs-dynamic-box { padding: 30px 24px; min-height: 640px; }
+      .rs-state { top: 30px; left: 24px; right: 24px; }
+      .nav.open{display:flex}
+      .nav-item{width:100%;display:block}
+      .nav a, .nav .nav-trigger{display:block;width:100%;text-align:left}
+      .submenu{ position:static; min-width:auto; margin-top:12px; padding:8px; opacity:1; visibility:visible; transform:none; display:none; box-shadow:none; border-radius:14px; background:#f8fbf6; }
+      .nav-item.has-dropdown.open .submenu{display:block}
+      .nav-item.has-dropdown:hover .submenu{display:none}
+      .header-inner{position:relative}
+      .brand-name-text{font-size:19px}
+    }
+    @media (max-width: 768px) {
+      .slider-head.centered-head { flex-direction: column; }
+      .slider-head.centered-head .slider-controls { position: static; transform: none; margin-top: 20px; }
+      .product-grid, .identity-grid, .service-focus-grid, .enterprise-service-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px){
+      .topbar-inner{flex-direction:column;justify-content:center;padding:8px 0}
+      .brand-logo{width:58px;height:58px}
+      .brand-name-text{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <!-- 统一的高级顶部条 -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>绿色保鲜包装成果转化与应用对接平台</div>
+      <div>让有价值的创新走出实验室，进入真实场景</div>
+    </div>
+  </div>
+
+  <!-- 统一的高级导航栏 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <img class="brand-logo" src="assets/logo.png" alt="雨后方舟 logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2QzZTNkMCIvPjwvc3ZnPg=='">
+        <div class="brand-text">
+          <div class="brand-name-text">江西雨后方舟食品科技有限公司</div>
+          <div class="brand-sub">GREEN PRESERVATION · TECHNOLOGY TRANSFORMATION · SCENE MATCHING</div>
+        </div>
+      </a>
+
+      <button class="menu-toggle" aria-label="切换菜单">☰</button>
+
+      <nav class="nav" id="navMenu">
+        <a href="index.html">首页</a>
+        
+        <!-- 成果与服务 专属子标题(下拉菜单) -->
+        <div class="nav-item has-dropdown">
+          <button class="nav-trigger active" type="button" id="servicesTrigger" aria-expanded="false">成果与服务</button>
+          <div class="submenu" aria-label="成果与服务子菜单">
+            <a href="#company-products">核心产品系列</a>
+            <a href="#result-slider">代表成果展示</a>
+            <a href="#enterprise-services">企业落地服务</a>
+            <a href="#research-services">科研团队服务</a>
+          </div>
+        </div>
+        
+        <a href="scenarios.html">应用场景</a>
+        <a href="cooperation.html">合作模式</a>
+        <a href="news.html">新闻动态</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+    </div>
+  </header>
+
+<section class="hero-banner-section" id="hero-slider">
+  <div class="container hero-banner-shell">
+    <button class="hero-banner-btn hero-banner-prev" id="heroBannerPrev" type="button" aria-label="上一张">‹</button>
+    <div class="hero-banner-viewport">
+      <div class="hero-banner-track" id="heroBannerTrack">
+        <div class="hero-banner-slide"><img src="assets/芒果.png" alt="芒果保鲜方案展示图"></div>
+        <div class="hero-banner-slide"><img src="assets/草莓.png" alt="草莓保鲜方案展示图"></div>
+        <div class="hero-banner-slide"><img src="assets/白菜.png" alt="叶菜保鲜方案展示图"></div>
+      </div>
+    </div>
+    <button class="hero-banner-btn hero-banner-next" id="heroBannerNext" type="button" aria-label="下一张">›</button>
+  </div>
+</section>
+
+<!-- 公司产品展示区 -->
+<section class="section product-showcase" id="company-products">
+  <div class="container">
+    <div class="section-head centered-head">
+      <div>
+        <div class="section-tag">核心产品</div>
+        <h2 class="section-title">绿色保鲜包装材料系列</h2>
+        <div class="section-desc">源于天然材料，由科技赋能。我们将前沿材料科学转化为可落地的商品，为不同食品场景提供定制化的保鲜与包装解决方案。</div>
+      </div>
+    </div>
+    <div class="product-grid">
+      <a href="contact.html" class="product-card">
+        <div class="product-img-wrapper"><img src="assets/可食可溶包装膜.png" alt="可食可溶包装膜"></div>
+        <div class="product-info">
+          <h3 class="product-title">可食可溶包装膜</h3>
+          <p class="product-desc">遇水即溶，安全无负担，专为调料包、油脂等食品内部小包装提供环保、健康的天然方案。</p>
+          <div class="consult-btn"><span>咨询此产品</span> <i class="icon-arrow">→</i></div>
+        </div>
+      </a>
+      <a href="contact.html" class="product-card">
+        <div class="product-img-wrapper"><img src="assets/保鲜可食涂层.png" alt="保鲜可食涂层"></div>
+        <div class="product-info">
+          <h3 class="product-title">保鲜可食涂层</h3>
+          <p class="product-desc">给果蔬穿上“隐形防护服”，强效锁水并提供抑菌屏障，大幅延长热带水果常温陈列货架期。</p>
+          <div class="consult-btn"><span>咨询此产品</span> <i class="icon-arrow">→</i></div>
+        </div>
+      </a>
+      <a href="contact.html" class="product-card">
+        <div class="product-img-wrapper"><img src="assets/保鲜活性膜.png" alt="保鲜活性膜"></div>
+        <div class="product-info">
+          <h3 class="product-title">保鲜活性膜</h3>
+          <p class="product-desc">一体化多功能智能屏障，精准调控水汽阻隔与乙烯吸附，全面守护鲜切水果与浆果品质。</p>
+          <div class="consult-btn"><span>咨询此产品</span> <i class="icon-arrow">→</i></div>
+        </div>
+      </a>
+      <a href="contact.html" class="product-card">
+        <div class="product-img-wrapper"><img src="assets/高湿环境阻水复合包装纸.png" alt="高湿环境阻水复合包装纸"></div>
+        <div class="product-info">
+          <h3 class="product-title">高湿环境阻水复合包装纸</h3>
+          <p class="product-desc">湿度响应触发释放机制，兼具优秀透气性与阻水性，专攻高湿储藏保鲜痛点。</p>
+          <div class="consult-btn"><span>咨询此产品</span> <i class="icon-arrow">→</i></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 身份选择器 -->
+<section class="section identity-portal" style="background-color: #fafcfa;">
+  <div class="container">
+    <div class="section-head centered-head">
+      <div>
+        <div class="section-tag">核心服务导航</div>
+        <h2 class="section-title">围绕科研成果转化链条</h2>
+        <div class="section-desc">解决成果选不出、需求说不清、试用难推进等常见问题。<br/>请选择您的身份，探索我们为您准备的专属服务。</div>
+      </div>
+    </div>
+    <div class="identity-grid">
+      <a href="#enterprise-services" class="identity-card">
+        <div class="identity-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16M9 9h6M9 13h6M9 17h6"/></svg></div>
+        <h3 class="identity-title">我是企业客户</h3>
+        <p class="identity-desc">寻找更绿色、更高效的保鲜包装方案，希望获得前期场景诊断与低成本试用验证支持。</p>
+        <div class="identity-action"><span>查看专属服务</span> →</div>
+      </a>
+      <a href="#research-services" class="identity-card">
+        <div class="identity-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zM12 6a6 6 0 100 12 6 6 0 000-12zm0 10a4 4 0 110-8 4 4 0 010 8z"/></svg></div>
+        <h3 class="identity-title">我是科研团队</h3>
+        <p class="identity-desc">拥有实验室阶段的前沿保鲜材料技术，希望将其标准化展示，并寻找合适的商业化应用场景。</p>
+        <div class="identity-action"><span>查看专属服务</span> →</div>
+      </a>
+      <a href="cooperation.html" class="identity-card">
+        <div class="identity-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+        <h3 class="identity-title">我是合作机构</h3>
+        <p class="identity-desc">寻求在绿色包装、科研孵化或供应链服务层面的战略协同与长期合作机会。</p>
+        <div class="identity-action"><span>前往合作模式</span> →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 企业服务区 -->
+<section id="enterprise-services" class="section target-section">
+  <div class="container">
+    <div class="section-head centered-head" style="margin-bottom: 20px;">
+      <div>
+        <div class="section-tag" style="color: #57b319; background: #f4f9f1; border: 1px solid #dcefd0;">For Enterprise</div>
+        <h2 class="section-title">为企业客户提供的落地服务</h2>
+        <div class="section-desc" style="max-width: 720px; font-size: 1.05rem;">
+          降本增效的本质，是<strong>降低早期的试错成本</strong>。我们帮您在投入重金改造产线之前，用最轻量的方式完成适配判断。
+        </div>
+      </div>
+    </div>
+
+    <div class="enterprise-service-grid">
+     <!-- 卡片 1 -->
+     <a class="ent-card ent-card-link" href="add-service-sample.html">
+       <div class="ent-card-image">
+         <img src="assets/样品类服务.png" alt="样品类服务展示图">
+       </div>
+       <div class="ent-card-title"><span class="ent-card-title-num">01</span> 样品类服务</div>
+       <div class="ent-card-problem"><strong>解决痛点：</strong>想试新材料无从下手，学术论文无法直接打样。</div>
+       <ul class="ent-feature-list">
+          <li><strong>场景化试样：</strong>提供常温、冷链、高湿等针对性对比样。</li>
+          <li><strong>快速迭代优化：</strong>小批量定制，按测试反馈迅速优化下一版。</li>
+          <li><strong>标准操作指南：</strong>配套避坑手册，避免错误操作导致测试失败。</li>
+          </ul>
+       <div class="ent-card-deliverable">
+         <div class="ent-card-deliverable-title">核心交付物</div>
+         <div class="ent-card-deliverable-tags"><span>场景试样包</span><span>多版对比样</span><span>使用说明卡</span></div>
+       </div>
+      </a>
+      <!-- 卡片 2 -->
+      <a class="ent-card ent-card-link" href="add-service-solution.html">
+        <div class="ent-card-image">
+          <img src="assets/解决方案样例.png" alt="方案类服务展示图">
+        </div>
+        <div class="ent-card-title"><span class="ent-card-title-num">02</span> 方案类服务</div>
+        <div class="ent-card-problem"><strong>解决痛点：</strong>不清楚新材料如何顺滑接入现有包装业务流水线。</div>
+        <ul class="ent-feature-list">
+          <li><strong>深度适配分析：</strong>精准诊断失水/受潮痛点，出具产品适配建议。</li>
+          <li><strong>细分渠道设计：</strong>针对电商物流或零售陈列，制定专属包装方案。</li>
+          <li><strong>平滑替换路径：</strong>规划低风险局部替换步骤，提供成本落地预估。</li>
+        </ul>
+        <div class="ent-card-deliverable">
+          <div class="ent-card-deliverable-title">核心交付物</div>
+          <div class="ent-card-deliverable-tags"><span>适配分析表</span><span>应用方案书</span><span>替换与成本路径</span></div>
+        </div>
+      </a>
+      <!-- 卡片 3 -->
+      <a class="ent-card ent-card-link" href="add-service-validation.html">
+        <div class="ent-card-image">
+          <img src="assets/验证类服务.png" alt="验证类服务展示图">
+        </div>
+        <div class="ent-card-title"><span class="ent-card-title-num">03</span> 验证类服务</div>
+        <div class="ent-card-problem"><strong>解决痛点：</strong>内部决策缺数据支撑，凭“感觉不错”无法推进。</div>
+        <ul class="ent-feature-list">
+          <li><strong>科学方案设计：</strong>明确测试对象、对照组设置及核心量化指标。</li>
+          <li><strong>闭环过程跟踪：</strong>提供模板监控测试节点，及时排查异常变量。</li>
+          <li><strong>多维对比评估：</strong>汇总多维数据，出具详实的验证报告与扩试建议。</li>
+        </ul>
+        <div class="ent-card-deliverable">
+          <div class="ent-card-deliverable-title">核心交付物</div>
+          <div class="ent-card-deliverable-tags"><span>试用方案</span><span>过程监控表</span><span>验证对比报告</span></div>
+        </div>
+      </a>
+      <!-- 卡片 4 -->
+      <div class="ent-card">
+        <div class="ent-card-image">
+          <img src="assets/国科院.png" alt="对接类服务展示图">
+        </div>
+        <div class="ent-card-title"><span class="ent-card-title-num">04</span> 对接类服务</div>
+        <div class="ent-card-problem"><strong>解决痛点：</strong>想尝试前沿技术找不对人，存在严重的沟通壁垒。</div>
+        <ul class="ent-feature-list">
+          <li><strong>需求精准过滤：</strong>剔除无效方案，精准匹配最对口的实验室成果。</li>
+          <li><strong>商业语境转译：</strong>将学术端研发机理，转化为企业端关注的商业指标。</li>
+          <li><strong>资源牵头转介：</strong>牵头联合试点落地，转介规模化中试及检测资源。</li>
+        </ul>
+        <div class="ent-card-deliverable">
+          <div class="ent-card-deliverable-title">核心交付物</div>
+          <div class="ent-card-deliverable-tags"><span>匹配清单</span><span>学术转译报告</span><span>试点资源转介包</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 科研服务区 (智能等高布局+交互锁定) -->
+<section id="research-services" class="section section-muted target-section">
+  <div class="container">
+    
+    <!-- 头部区域 -->
+    <div>
+      <div class="section-tag" style="color: #57b319; background: #f4f9f1; border: 1px solid #dcefd0;">For Researchers</div>
+      <h2 class="section-title">为科研团队提供的服务</h2>
+      <p style="color: #64748b; margin-top: 16px; font-size: 1.05rem; line-height: 1.6; max-width: 800px;">
+        把晦涩的学术语言转换为企业听得懂的“应用价值”，为您搭建从实验室走向工厂的桥梁。
+      </p>
+    </div>
+
+    <!-- 动态双列布局 (stretch等高拉满) -->
+    <div class="research-split-layout">
+      
+      <!-- 左侧：动态信息框 -->
+      <div class="rs-dynamic-box">
+        
+        <!-- 默认状态：寻找方向与合作共研 -->
+        <div class="rs-state active" id="rs-state-default">
+          
+          <!-- 第一模块 -->
+          <div style="margin-bottom: 30px;">
+            <h3 style="font-size: 1.3rem; color: #1e293b; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">💡 寻找研究方向？</h3>
+            <p style="font-size: 0.95rem; color: #64748b; line-height: 1.6; margin-bottom: 16px;">如果您正希望了解企业痛点以寻找研究方向，<br>那就点击查看我们的企业需求库。</p>
+            <div class="rs-btn-group">
+              <a href="contact.html" class="rs-btn rs-btn-outline">前往企业需求库 →</a>
+            </div>
+          </div>
+          
+          <!-- 第二模块 -->
+          <div style="margin-bottom: 30px;">
+            <h3 style="font-size: 1.3rem; color: #1e293b; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">🤝 希望合作共研？</h3>
+            <p style="font-size: 0.95rem; color: #64748b; line-height: 1.6; margin-bottom: 16px;">如果您拥有成熟的技术体系，寻求商业应用或更深度的联合研发合作。</p>
+            <div class="rs-btn-group">
+              <a href="cooperation.html" class="rs-btn rs-btn-outline">进入合作模式 →</a>
+            </div>
+          </div>
+
+          <!-- 交互提示文本 -->
+          <div style="font-size: 0.85rem; color: #94a3b8; font-style: italic;">
+            *(悬停右侧箭头预览，点击即可锁定状态，点击空白处恢复)*
+          </div>
+          
+        </div>
+
+        <!-- 悬停状态 1（对应概念验证->小试的箭头） -->
+        <div class="rs-state" id="rs-state-1">
+          <div class="rs-stage-badge">阶段服务 · 概念验证 → 小试</div>
+          <div class="rs-service-stack rs-service-stack--two-col">
+            <div class="rs-service-card">
+              <h4>📊 成果整合与可视化展示</h4>
+              <p>将实验室阶段的技术转化为结构化、可视化的商业展示语言，建立核心技术与具体场景的直接对应关系，让好成果瞬间“被看见”。</p>
+              <div class="rs-service-tags">
+                <span>论文整理</span>
+                <span>数据提炼</span>
+                <span>样品展示</span>
+                <span>成果表达</span>
+              </div>
+              <div class="rs-btn-group" style="margin-top: 16px;">
+                <a href="#result-slider" class="rs-btn rs-btn-outline">代表成果展示</a>
+                <a href="#interactive-carousel" class="rs-btn rs-btn-outline">交互式案例轮播</a>
+              </div>
+            </div>
+            <div class="rs-service-card">
+              <h4>🧭 场景匹配与应用表达</h4>
+              <p>围绕成果适配对象、产品方向与使用环境，帮助科研团队判断技术更适合落到哪些产品、客户与应用场景中，并把“技术优势”表达成“应用价值”。</p>
+              <div class="rs-service-tags">
+                <span>产品匹配</span>
+                <span>客户识别</span>
+                <span>应用场景梳理</span>
+                <span>价值转译</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 悬停状态 2（对应小试->中试的箭头） -->
+        <div class="rs-state" id="rs-state-2">
+          <div class="rs-stage-badge">阶段服务 · 小试 → 中试</div>
+          <div class="rs-service-stack rs-service-stack--two-col">
+            <div class="rs-service-card">
+              <h4>📏 转化验证指标梳理</h4>
+              <p>把科研评价语言转换成企业试用与中试前更关注的验证指标，帮助双方在进入下一阶段前明确“看什么、怎么判断、达到什么程度算有效”。</p>
+              <div class="rs-service-tags">
+                <span>验证指标</span>
+                <span>企业关注点</span>
+                <span>中试前判断</span>
+              </div>
+            </div>
+            <div class="rs-service-card">
+              <h4>🧪 样品试用方案设计</h4>
+              <p>围绕低成本、可操作的小批量验证需求，协助设计企业可试用的样品方案，明确试用对象、使用方式、观察周期和反馈重点。</p>
+              <div class="rs-service-tags">
+                <span>小批量验证</span>
+                <span>试用流程</span>
+                <span>反馈设计</span>
+              </div>
+            </div>
+            <div class="rs-service-card">
+              <h4>🗂️ 中试前材料准备</h4>
+              <p>整理工艺、数据、样品、风险点、成本等中试对接材料，让成果在进入中试导入前具备更清晰、更完整的基础说明与沟通资料。</p>
+              <div class="rs-service-tags">
+                <span>工艺资料</span>
+                <span>风险梳理</span>
+                <span>成本说明</span>
+              </div>
+            </div>
+            <div class="rs-service-card">
+              <h4>🤝 中试与第三方资源对接</h4>
+              <p>协助对接中试平台、检测机构、认证机构和试制单位等第三方资源，为科研成果进一步验证和导入生产提供外部支撑。</p>
+              <div class="rs-service-tags">
+                <span>中试平台</span>
+                <span>检测机构</span>
+                <span>认证机构</span>
+                <span>试制单位</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 悬停状态 3（对应中试->工程化的箭头） -->
+        <div class="rs-state" id="rs-state-3">
+          <div class="rs-stage-badge">阶段服务 · 中试 → 工程化</div>
+          <div class="rs-coming-panel">
+            <div class="rs-coming-text">
+              <div class="rs-coming-title">敬请期待</div>
+              <div class="rs-coming-desc">该阶段内容正在持续完善中，后续将结合平台服务能力与官网整体规划逐步开放展示。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 悬停状态 4（对应工程化->产业化的箭头） -->
+        <div class="rs-state" id="rs-state-4">
+          <div class="rs-stage-badge">阶段服务 · 工程化 → 产业化</div>
+          <div class="rs-coming-panel">
+            <div class="rs-coming-text">
+              <div class="rs-coming-title">敬请期待</div>
+              <div class="rs-coming-desc">该阶段内容正在持续完善中，后续将围绕更完整的产业化服务能力逐步更新展示。</div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- 右侧：高级垂直时间线 -->
+      <div class="rs-timeline-container">
+        <div class="rs-timeline-track"></div>
+        <div class="rs-timeline-items">
+          <div class="rs-node-wrap"><div class="rs-node" id="rs-node-1">概念验证</div></div>
+          <!-- 核心感应箭头 1 -->
+          <div class="rs-arrow" id="rs-arrow-1" title="点击锁定/解锁状态"></div>
+          
+          <div class="rs-node-wrap"><div class="rs-node" id="rs-node-2">小试</div></div>
+          <div class="rs-arrow" id="rs-arrow-2" title="点击锁定/解锁状态"></div>
+          
+          <div class="rs-node-wrap"><div class="rs-node" id="rs-node-3">中试</div></div>
+          <div class="rs-arrow" id="rs-arrow-3" title="点击锁定/解锁状态"></div>
+          
+          <div class="rs-node-wrap"><div class="rs-node" id="rs-node-4">工程化</div><div class="rs-coming-soon">敬请期待</div></div>
+          <div class="rs-arrow" id="rs-arrow-4" title="点击锁定/解锁状态"></div>
+          
+          <div class="rs-node-wrap"><div class="rs-node" id="rs-node-5">产业化</div><div class="rs-coming-soon">敬请期待</div></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 图一：代表成果展示 -->
+<section class="section section-muted" id="result-slider" style="background-color: #ffffff;">
+  <div class="container case-slider" data-slider>
+    <div class="slider-head centered-head">
+      <div>
+        <div class="section-tag">代表成果展示</div>
+        <h2 class="section-title">用图像和案例让成果更容易被看见</h2>
+        <div class="section-desc">以下内容并不是全部成果，只是用来说明平台如何把不同方向的研究成果组织成更容易理解的展示结构。</div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" data-prev type="button" aria-label="上一张">←</button>
+        <button class="slider-btn" data-next type="button" aria-label="下一张">→</button>
+      </div>
+    </div>
+    <div class="slider-viewport">
+      <div class="slider-track">
+        <article class="case-card">
+          <span class="case-label">A 热带水果 · 可食涂层</span>
+          <div class="thumb"><img src="assets/mango-pickering.png" alt="芒果可食涂层图"></div>
+          <h3>壳聚糖-肉桂精油 Pickering 乳液涂层</h3>
+          <div class="meta"><span class="pill">芒果保鲜方向</span><span class="pill gold">表观保持</span></div>
+          <p>适合被组织成“热带水果保鲜”方向的成果条目，重点强调外观保持、失水控制、硬度维持和货架表现。</p>
+        </article>
+        <article class="case-card">
+          <span class="case-label">B 功能膜 · 活性膜方向</span>
+          <div class="thumb"><img src="assets/mango-active-film.png" alt="芒果活性膜图"></div>
+          <h3>CMC 基多功能活性膜嵌入 Cu-BTC</h3>
+          <div class="meta"><span class="pill">功能膜方案</span><span class="pill gold">阻隔 + 释放</span></div>
+          <p>适合被展示成“功能膜解决方案”，重点突出阻隔性能、载油能力、湿度响应释放以及对热带水果的保持效果。</p>
+        </article>
+        <article class="case-card">
+          <span class="case-label">C 浆果类 · 阻水膜</span>
+          <div class="thumb"><img src="assets/strawberry-film.png" alt="草莓复合膜图"></div>
+          <h3>明胶 / CMC 复合水阻膜</h3>
+          <div class="meta"><span class="pill">草莓等浆果</span><span class="pill gold">减缓失重</span></div>
+          <p>适合展示成“高失水敏感对象保鲜”方向，强调降低水蒸气透过率、减缓失重和改善短期品质维持。</p>
+        </article>
+        <article class="case-card">
+          <span class="case-label">D 高湿储藏 · 复合纸</span>
+          <div class="thumb"><img src="assets/lily-paper.png" alt="百合复合纸图"></div>
+          <h3>MOF 基湿度响应型丁香精油复合纸</h3>
+          <div class="meta"><span class="pill">高湿环境</span><span class="pill gold">响应释放</span></div>
+          <p>适合展示成“高湿环境专用材料方向”，强调在不同湿度条件下的响应释放和对百合鳞茎储藏品质的维持效果。</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 图二：交互式案例轮播 -->
+<section class="section" id="interactive-carousel">
+  <div class="container">
+    <div class="section-head centered-head">
+      <div>
+        <div class="section-tag">交互式案例轮播</div>
+        <h2 class="section-title">把前面的交互案例都放进成果与服务页里</h2>
+        <div class="section-desc">下面这部分不是一页上下堆叠，而是做成了可切换、可轮播的案例展示。你可以通过标签、箭头和下方圆点切换不同成果方向。</div>
+      </div>
+    </div>
+    <div class="carousel-shell">
+      <div class="carousel-toolbar">
+        <div class="carousel-title">交互成果案例库</div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prevSlide" aria-label="上一张">‹</button>
+          <button class="carousel-btn" id="nextSlide" aria-label="下一张">›</button>
+        </div>
+      </div>
+      <div class="carousel-tabs" id="carouselTabs">
+        <button class="carousel-tab active" data-slide="0">卤味保鲜</button>
+        <button class="carousel-tab" data-slide="1">百合保鲜纸</button>
+        <button class="carousel-tab" data-slide="2">芒果活性膜</button>
+        <button class="carousel-tab" data-slide="3">草莓阻水膜</button>
+        <button class="carousel-tab" data-slide="4">小白菜锁水膜</button>
+        <button class="carousel-tab" data-slide="5">芒果天然涂层</button>
+      </div>
+      <div class="carousel-stage">
+        
+        <!-- 幻灯片 1 -->
+        <article class="case-slide active theme-green" data-default-title="👆 互动探索" data-default-desc="请将鼠标悬停在左侧的微胶囊结构或右侧的数据卡片上，了解这项保鲜黑科技的工作原理与效果。">
+          <div class="case-head">
+            <div class="case-kicker">食品科学｜天然保鲜可视化案例</div>
+            <h3>锁住精油，锁住新鲜：卤味保鲜的“黑科技”</h3>
+            <p>把天然肉桂与花椒精油锁进“微观固体胶囊”中，打造可以持续释放抗菌能量的超级保鲜剂。</p>
+          </div>
+          <div class="case-main">
+            <div>
+              <div class="case-panel-title">揭秘“固体保鲜剂”微观结构</div>
+              <div class="case-panel-note">鼠标悬停结构化组件查看详细解析</div>
+              <div class="case-visual">
+                <svg viewBox="0 0 400 400" class="case-svg" xmlns="http://www.w3.org/2000/svg">
+                  <defs><radialGradient id="duckGlow2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#57b319" stop-opacity="0.26"/><stop offset="100%" stop-color="#57b319" stop-opacity="0"/></radialGradient></defs>
+                  <circle cx="200" cy="200" r="158" fill="url(#duckGlow2)" class="pulse-glow"></circle>
+                  <g opacity="0.58"><circle cx="200" cy="200" r="8" fill="#da5a3f" class="particle p1"></circle><circle cx="200" cy="200" r="8" fill="#57b319" class="particle p2"></circle><circle cx="200" cy="200" r="6" fill="#da5a3f" class="particle p3"></circle><circle cx="200" cy="200" r="6" fill="#57b319" class="particle p4"></circle></g>
+                  <circle cx="200" cy="200" r="140" fill="none" stroke="#658d49" stroke-width="8" stroke-dasharray="15 10" class="hotspot" data-title="🔗 钙离子交联（加固锁）" data-desc="加入钙离子后，就像给外壳上了一把把锁扣，让液态外壳变成更稳定的固体微胶囊，并负责调控精油的缓释速度。" data-theme="info-indigo"></circle>
+                  <circle cx="200" cy="200" r="130" fill="#dcefd0" opacity="0.9" stroke="#7db64a" stroke-width="4" class="hotspot" data-title="🛡️ 壳聚糖 + 海藻酸钠（双层防护层）" data-desc="外层包裹物。壳聚糖带正电，海藻酸钠带负电，正负相吸形成紧密保护膜，把精油封在内部，避免过快挥发。" data-theme="info-blue"></circle>
+                  <path d="M 200 80 C 240 80, 270 90, 290 120 C 310 150, 320 180, 310 220 C 300 260, 280 290, 240 310 C 190 330, 140 310, 110 270 C 80 230, 90 150, 120 120 C 150 90, 170 80, 200 80 Z" fill="#faedbf" stroke="#d6a23a" stroke-width="3" class="hotspot" data-title="🧽 多孔淀粉（海绵内芯）" data-desc="就像一块微观海绵，内部布满了微小孔洞，能够把具有杀菌和抗氧化作用的植物精油牢牢吸进去。" data-theme="info-amber"></path>
+                  <g class="hotspot" data-title="⚔️ 肉桂精油（杀菌先锋）" data-desc="缓慢释放的肉桂精油含有肉桂醛，可有效抑制大肠杆菌、金黄色葡萄球菌等常见致病菌。" data-theme="info-red"><circle cx="160" cy="140" r="8" fill="#da5a3f"></circle><circle cx="245" cy="155" r="7" fill="#da5a3f"></circle><circle cx="145" cy="225" r="9" fill="#da5a3f"></circle></g>
+                  <g class="hotspot" data-title="🛡️ 花椒精油（抗氧卫士）" data-desc="花椒精油富含天然抗氧化成分，可减缓肉类脂肪氧化变质过程，帮助降低异味风险。" data-theme="info-green"><circle cx="230" cy="145" r="8" fill="#57b319"></circle><circle cx="130" cy="215" r="7" fill="#57b319"></circle><circle cx="200" cy="190" r="15" fill="#57b319" opacity="0.82"></circle></g>
+                  <text x="200" y="95" text-anchor="middle" fill="#3f8f12" font-size="12" font-weight="bold">正负电荷包裹层</text>
+                  <text x="200" y="200" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14" font-weight="bold" style="text-shadow:1px 1px 2px rgba(0,0,0,.4)">精油分子</text>
+                </svg>
+              </div>
+            </div>
+            <div class="case-side">
+              <div class="case-info"><h4>👆 互动探索</h4><p>请将鼠标悬停在左侧的微胶囊结构或右侧的数据卡片上，了解这项保鲜黑科技的工作原理与效果。</p></div>
+              <div class="case-metrics">
+                <div class="metric-card hotspot" data-title="🌡️ 常温保鲜效果对比" data-desc="在 25℃ 常温下配合包装：传统鸭脖 1 天就开始明显变质，而固体植物精油保鲜剂可把保质期延长到 4 天。" data-theme="info-orange"><div class="label">常温（25℃）存放</div><div class="value">4<small> 倍</small></div><div class="desc">传统包装：1天 → 新技术：4天</div><div class="metric-bar"><span style="width:100%;background:linear-gradient(90deg,#f0a736,#d97706)"></span></div></div>
+                <div class="metric-card hotspot" data-title="❄️ 冷藏保鲜效果对比" data-desc="在 4℃ 冷藏条件下：传统鸭脖第 5 天细菌量就容易超标，使用新技术后可安全存放约 11 天。" data-theme="info-cyan"><div class="label">冷藏（4℃）存放</div><div class="value">11<small> 天</small></div><div class="desc">传统包装：5天 → 新技术：11天</div><div class="metric-bar"><span style="width:100%;background:linear-gradient(90deg,#21b7cf,#0891b2)"></span></div></div>
+              </div>
+              <div class="case-tags"><span>纯天然植物提取</span><span>熟食卤味保鲜</span><span>零化学防腐剂</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 幻灯片 2 -->
+        <article class="case-slide theme-blue" data-default-title="👆 互动演示区" data-default-desc="把鼠标悬停在左侧微观组件或右侧数据卡片上，了解这项“遇水释放”的智能保鲜纸是如何工作的。">
+          <div class="case-head"><div class="case-kicker">食品保鲜黑科技｜湿度响应材料</div><h3>遇水则发：给百合穿上“智能保鲜衣”</h3><p>把丁香精油装进遇水即开的纳米密码箱中，环境越潮湿，它释放的抗菌力越强，让高湿储藏场景更适合保鲜。</p></div>
+          <div class="case-main">
+            <div>
+              <div class="case-panel-title">湿度响应释放机制</div><div class="case-panel-note">悬停图中节点，查看材料结构与工作逻辑</div>
+              <div class="case-visual">
+                <svg viewBox="0 0 420 360" class="case-svg" xmlns="http://www.w3.org/2000/svg">
+                  <defs><radialGradient id="lilyGlow" cx="50%" cy="50%" r="50%"><stop offset="50%" stop-color="#6aa8ff" stop-opacity=".28"/><stop offset="100%" stop-color="#6aa8ff" stop-opacity="0"/></radialGradient></defs>
+                  <rect x="40" y="260" width="340" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" class="hotspot" data-title="📄 改性吸水纸（基础载体）" data-desc="经过羧甲基化改性的吸水纸，为纳米晶体的生长提供了稳定而易加工的基础载体。" data-theme="info-amber"></rect>
+                  <text x="210" y="295" text-anchor="middle" fill="#64748b" font-size="16" font-weight="bold">改性吸水纸基底</text>
+                  <circle cx="210" cy="160" r="86" fill="url(#lilyGlow)" class="pulse-glow"></circle>
+                  <g class="hotspot" data-title="💎 纳米密码箱（HKUST-1）" data-desc="长在纸上的蓝绿色 MOF 晶体像纳米密码箱，能把丁香精油安全地锁在孔道中。" data-theme="info-blue">
+                    <path d="M210 74 L278 160 L210 246 L142 160 Z" fill="#60a5fa" stroke="#2563eb" stroke-width="3"></path>
+                    <path d="M210 74 L210 246 M142 160 L278 160" stroke="#2563eb" stroke-width="1.6" opacity=".45"></path>
+                  </g>
+                  <g class="hotspot" data-title="💧 水分子（开启机关的钥匙）" data-desc="当环境变得潮湿时，水分子进入材料内部，触发晶体结构变化，加快精油释放。" data-theme="info-cyan">
+                    <circle cx="100" cy="72" r="8" fill="#38bdf8"></circle><circle cx="310" cy="92" r="7" fill="#38bdf8"></circle><circle cx="112" cy="220" r="8" fill="#38bdf8"></circle>
+                    <path d="M100 72 Q138 104 158 132" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 4"></path>
+                    <path d="M310 92 Q278 118 254 138" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 4"></path>
+                  </g>
+                  <g class="hotspot" data-title="✨ 丁香精油（保鲜护卫）" data-desc="晶体破裂后释放出的丁香精油可抑菌并减缓褐变，让百合在高湿环境下更稳定。" data-theme="info-orange">
+                    <circle cx="190" cy="150" r="10" fill="#fbbf24"></circle><circle cx="226" cy="170" r="12" fill="#fbbf24"></circle><circle cx="212" cy="138" r="8" fill="#fbbf24"></circle>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="case-side">
+              <div class="case-info"><h4>👆 互动演示区</h4><p>把鼠标悬停在左侧微观组件或右侧数据卡片上，了解这项“遇水释放”的智能保鲜纸是如何工作的。</p></div>
+              <div class="case-metrics">
+                <div class="metric-card hotspot" data-title="📉 阻击发黑变黄（褐变指数）" data-desc="在 25℃ 存放 16 天，使用保鲜纸的百合变黑程度显著降低，褐变指数大幅改善。" data-theme="info-red"><div class="label">褐变指数改善</div><div class="value">67.9<small>%</small></div><div class="desc">更适合高湿储藏对象的品质维持</div><div class="metric-bar"><span style="width:68%;background:#ef6a8d"></span></div></div>
+                <div class="metric-card hotspot" data-title="🛡️ 留住清脆口感（硬度流失降低）" data-desc="通过抑菌和延缓衰老，百合硬度流失减少约 71.1%，整体储藏品质更稳定。" data-theme="info-green"><div class="label">硬度流失降低</div><div class="value">71.1<small>%</small></div><div class="desc">延缓软化，适合特色食材场景</div><div class="metric-bar"><span style="width:71%;background:#57b319"></span></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 幻灯片 3 -->
+        <article class="case-slide theme-orange" data-default-title="👆 互动探索演示区" data-default-desc="悬停左侧放大镜中的组件或右侧数据卡片，了解这层“多功能智能保鲜外衣”如何同时锁水、抑菌与吸附乙烯。">
+          <div class="case-head"><div class="case-kicker">活性膜案例｜一体化多功能材料</div><h3>芒果的“多功能智能保鲜外衣”</h3><p>将杀菌精油与防水蜡装入纳米级密码箱，再嵌入纤维素基膜中，一次成型形成适合水果表面的活性保鲜膜。</p></div>
+          <div class="case-main">
+            <div>
+              <div class="case-panel-title">放大镜里的活性膜结构</div><div class="case-panel-note">不同材料在同一层膜里各自承担不同作用</div>
+              <div class="case-visual">
+                <svg viewBox="0 0 460 360" class="case-svg" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M70 260 C20 200 38 120 98 92 C156 66 248 74 298 128 C348 182 356 256 312 302 C262 350 126 334 70 260 Z" fill="#f4b537" opacity=".95"></path>
+                  <path d="M70 260 C20 200 38 120 98 92 C156 66 248 74 298 128 C348 182 356 256 312 302 C262 350 126 334 70 260 Z" fill="none" stroke="#67e8f9" stroke-width="4" class="pulse-glow"></path>
+                  <circle cx="314" cy="160" r="124" fill="#fff" stroke="#d9e3dc" stroke-width="10"></circle>
+                  <circle cx="314" cy="160" r="114" fill="#f8fafc"></circle>
+                  <g class="hotspot" data-title="🌐 CMC 纤维素基底" data-desc="CMC 作为膜的基础网络，负责承载其他组分并提供成膜性，是整张活性膜的骨架。" data-theme="info-green">
+                    <path d="M210 92 Q286 134 372 96" fill="none" stroke="#34d399" stroke-width="12" opacity=".5"></path>
+                    <path d="M208 188 Q286 144 380 204" fill="none" stroke="#34d399" stroke-width="12" opacity=".5"></path>
+                    <path d="M224 244 Q294 266 386 238" fill="none" stroke="#14b8a6" stroke-width="10" opacity=".45"></path>
+                  </g>
+                  <g class="hotspot" data-title="💎 Cu-BTC 纳米晶体" data-desc="Cu-BTC 像纳米级密码箱，可提高精油负载能力，并具备一定乙烯吸附潜力。" data-theme="info-blue">
+                    <path d="M314 118 L356 160 L314 202 L272 160 Z" fill="#60a5fa" stroke="#2563eb" stroke-width="3"></path>
+                    <path d="M230 128 L252 150 L230 172 L208 150 Z" fill="#60a5fa" stroke="#2563eb" stroke-width="3"></path>
+                    <path d="M372 214 L394 236 L372 258 L350 236 Z" fill="#60a5fa" stroke="#2563eb" stroke-width="3"></path>
+                  </g>
+                  <g class="hotspot" data-title="🌿 肉桂精油（杀菌组分）" data-desc="肉桂精油在活性膜中提供抑菌能力，有助于抑制导致果实表面腐败的菌群。" data-theme="info-orange">
+                    <circle cx="305" cy="155" r="10" fill="#ea580c"></circle><circle cx="322" cy="172" r="9" fill="#ea580c"></circle><circle cx="230" cy="148" r="8" fill="#ea580c"></circle>
+                  </g>
+                  <g class="hotspot" data-title="🛡️ 液体石蜡（锁水装甲）" data-desc="液体石蜡帮助活性膜提升疏水性与阻隔性，减少水分流失，防止果皮干瘪起皱。" data-theme="info-amber">
+                    <circle cx="314" cy="160" r="66" fill="#fde68a" opacity=".35"></circle><circle cx="230" cy="150" r="34" fill="#fde68a" opacity=".35"></circle>
+                  </g>
+                  <g class="hotspot" data-title="💨 乙烯吸附" data-desc="活性膜中的 MOF 结构还能吸附部分乙烯，减缓果实后熟过程。" data-theme="info-indigo">
+                    <circle cx="258" cy="96" r="5" fill="#a855f7"></circle><circle cx="388" cy="120" r="5" fill="#a855f7"></circle><circle cx="402" cy="228" r="5" fill="#a855f7"></circle>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="case-side">
+              <div class="case-info"><h4>👆 互动探索演示区</h4><p>悬停左侧放大镜中的组件或右侧数据卡片，了解这层“多功能智能保鲜外衣”如何同时锁水、抑菌与吸附乙烯。</p></div>
+              <div class="case-metrics">
+                <div class="metric-card hotspot" data-title="🥭 拒绝软烂（硬度保留）" data-desc="在 25℃ 存放 12 天后，芒果硬度保持更好，说明果实软化被有效延缓。" data-theme="info-red"><div class="label">硬度保留提升</div><div class="value">103.1<small>%</small></div><div class="desc">常温 12 天仍保持较好果肉紧实度</div><div class="metric-bar"><span style="width:100%;background:#ef6a8d"></span></div></div>
+                <div class="metric-card hotspot" data-title="💧 锁水防皱（水分流失减少）" data-desc="由于阻隔能力增强，芒果水分流失减少 23.2%，更不容易干瘪起皱。" data-theme="info-cyan"><div class="label">水分流失减少</div><div class="value">23.2<small>%</small></div><div class="desc">改善果皮失水与外观衰败</div><div class="metric-bar"><span style="width:23%;background:#21b7cf"></span></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 幻灯片 4 -->
+        <article class="case-slide theme-rose" data-default-title="👆 互动探索演示区" data-default-desc="悬停左侧微观结构或右侧数据卡片，了解这层“静电复合阻水膜”如何帮助草莓锁水、抗菌与保持品质。">
+          <div class="case-head"><div class="case-kicker">浆果案例｜高失水敏感对象</div><h3>让草莓锁水的静电复合膜</h3><p>在极酸条件下让明胶与羧甲基纤维素“异性相吸”，再通过苯甲酸钠交联，使原本亲水的天然材料变成更致密的阻水膜。</p></div>
+          <div class="case-main">
+            <div>
+              <div class="case-panel-title">静电复合与交联机制</div><div class="case-panel-note">这层膜的关键不是单一材料，而是分子之间的“抱紧”和“加锁”</div>
+              <div class="case-visual">
+                <svg viewBox="0 0 420 360" class="case-svg" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M210 300 C160 300 132 254 152 216 C168 186 206 182 232 202 C260 222 266 262 242 286 C232 296 220 300 210 300 Z" fill="#e11d48"></path>
+                  <path d="M210 300 C160 300 132 254 152 216 C168 186 206 182 232 202 C260 222 266 262 242 286 C232 296 220 300 210 300 Z" fill="none" stroke="#38bdf8" stroke-width="4" class="pulse-glow"></path>
+                  <g class="hotspot" data-title="🧬 明胶与纤维素（基础材料）" data-desc="明胶和 CMC 都是天然可食用材料，但原本都比较亲水，结构并不够致密。" data-theme="info-indigo">
+                    <path d="M70 120 Q126 86 188 132 T306 110" fill="none" stroke="#60a5fa" stroke-width="12" opacity=".6"></path>
+                    <path d="M86 182 Q154 148 224 198 T332 174" fill="none" stroke="#f59e0b" stroke-width="12" opacity=".6"></path>
+                  </g>
+                  <g class="hotspot" data-title="⚡ 异性相吸（静电复合）" data-desc="在 pH 2.0 条件下，明胶和 CMC 带上相反电荷，强烈吸引后让网络迅速收紧。" data-theme="info-orange">
+                    <circle cx="140" cy="126" r="10" fill="#1d4ed8"></circle><text x="140" y="130" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">-</text>
+                    <circle cx="158" cy="154" r="10" fill="#b91c1c"></circle><text x="158" y="158" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">+</text>
+                    <circle cx="252" cy="164" r="10" fill="#1d4ed8"></circle><text x="252" y="168" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">-</text>
+                    <circle cx="270" cy="192" r="10" fill="#b91c1c"></circle><text x="270" y="196" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">+</text>
+                  </g>
+                  <g class="hotspot" data-title="🔗 苯甲酸钠（交联分子锁）" data-desc="苯甲酸钠在这里不仅是安全的防腐剂，也承担进一步交联加固的角色。" data-theme="info-green">
+                    <rect x="190" y="152" width="14" height="14" transform="rotate(45 197 159)" fill="#10b981"></rect>
+                    <rect x="236" y="214" width="14" height="14" transform="rotate(45 243 221)" fill="#10b981"></rect>
+                    <rect x="114" y="210" width="14" height="14" transform="rotate(45 121 217)" fill="#10b981"></rect>
+                  </g>
+                  <g class="hotspot" data-title="🛡️ 超级阻水盾牌" data-desc="分子链更致密后，水汽、氧气和外部污染更难穿透，草莓更容易锁住水分。" data-theme="info-cyan">
+                    <path d="M64 244 C64 124 140 90 210 90 C280 90 356 124 356 244 C356 294 210 318 210 318 C210 318 64 294 64 244 Z" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-dasharray="10 5"></path>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="case-side">
+              <div class="case-info"><h4>👆 互动探索演示区</h4><p>悬停左侧微观结构或右侧数据卡片，了解这层“静电复合阻水膜”如何帮助草莓锁水、抗菌与保持品质。</p></div>
+              <div class="case-metrics">
+                <div class="metric-card hotspot" data-title="📉 阻水性能大跃升" data-desc="通过静电复合和交联，水蒸气透过率相比纯材料膜下降约 90%，阻水能力显著增强。" data-theme="info-blue"><div class="label">水汽透过率下降</div><div class="value">90<small>%</small></div><div class="desc">形成更适合浆果的致密阻水膜</div><div class="metric-bar"><span style="width:90%;background:#3b82f6"></span></div></div>
+                <div class="metric-card hotspot" data-title="🍓 锁水效果更明显" data-desc="草莓失重显著降低，已有实验中失重可下降约 47.8%，更适合短周期保鲜场景。" data-theme="info-red"><div class="label">草莓失重降低</div><div class="value">47.8<small>%</small></div><div class="desc">减缓干瘪，改善短期货架表现</div><div class="metric-bar"><span style="width:48%;background:#e11d48"></span></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 幻灯片 5 -->
+        <article class="case-slide theme-teal" data-default-title="👆 互动图解区" data-default-desc="悬停左侧放大图中的材料节点或右侧数据卡片，查看小白菜“隐形锁水雨衣”的工作逻辑。">
+          <div class="case-head"><div class="case-kicker">叶菜案例｜水分流失控制</div><h3>给绿叶菜穿上“隐形锁水雨衣”</h3><p>利用纤维素、钙离子和食品级液体石蜡形成复合防水层，重点解决叶菜在常温下极易失水、发蔫和发黄的问题。</p></div>
+          <div class="case-main">
+            <div>
+              <div class="case-panel-title">锁水屏障与抗老机制</div><div class="case-panel-note">既要拦住水分外逃，也要减缓叶片内部衰老</div>
+              <div class="case-visual">
+                <svg viewBox="0 0 440 360" class="case-svg" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M72 264 C86 170 126 120 178 102 C200 94 230 98 250 112 C306 150 316 216 286 262 C250 316 180 322 130 304 C98 292 80 280 72 264 Z" fill="#32c55e"></path>
+                  <path d="M72 264 C86 170 126 120 178 102 C200 94 230 98 250 112 C306 150 316 216 286 262 C250 316 180 322 130 304 C98 292 80 280 72 264 Z" fill="none" stroke="#22d3ee" stroke-width="4" class="pulse-glow"></path>
+                  <g transform="translate(300,170)">
+                    <circle cx="0" cy="0" r="118" fill="#fff" stroke="#d9e3dc" stroke-width="10"></circle>
+                    <circle cx="0" cy="0" r="108" fill="#f8fafc"></circle>
+                    <g class="hotspot" data-title="🕸️ 纤维素大分子（CMC）" data-desc="CMC 是涂层的天然骨架，但原本孔隙较大，单独使用时阻水能力有限。" data-theme="info-green">
+                      <path d="M-96 -18 Q-28 -64 42 10 T98 -12" fill="none" stroke="#2dd4bf" stroke-width="14" opacity=".52"></path>
+                      <path d="M-102 64 Q-40 12 20 74 T100 64" fill="none" stroke="#0f766e" stroke-width="12" opacity=".52"></path>
+                    </g>
+                    <g class="hotspot" data-title="🔗 钙离子（分子纽扣）" data-desc="钙离子把纤维素链更紧地扣在一起，让网络更致密，提升整体阻水能力。" data-theme="info-blue">
+                      <circle cx="-34" cy="-10" r="7" fill="#3b82f6"></circle><circle cx="10" cy="38" r="7" fill="#3b82f6"></circle><circle cx="56" cy="2" r="7" fill="#3b82f6"></circle>
+                    </g>
+                    <g class="hotspot" data-title="🛡️ 液体石蜡（疏水装甲）" data-desc="液体石蜡嵌入网络后形成疏水层，帮助水分子被反弹回去，不易从叶片中流失。" data-theme="info-amber">
+                      <circle cx="-64" cy="36" r="26" fill="#fde68a" opacity=".75"></circle><circle cx="34" cy="-38" r="22" fill="#fde68a" opacity=".75"></circle>
+                    </g>
+                    <g class="hotspot" data-title="💧 内部水分被锁住" data-desc="叶菜内部水分想往外跑，但撞上疏水屏障后被有效阻挡回去，从而减缓发蔫。" data-theme="info-cyan">
+                      <circle cx="-72" cy="74" r="6" fill="#38bdf8"></circle><circle cx="-54" cy="66" r="5" fill="#38bdf8"></circle><circle cx="-84" cy="54" r="5" fill="#38bdf8"></circle>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="case-side">
+              <div class="case-info"><h4>👆 互动图解区</h4><p>悬停左侧放大图中的材料节点或右侧数据卡片，查看小白菜“隐形锁水雨衣”的工作逻辑。</p></div>
+              <div class="case-metrics">
+                <div class="metric-card hotspot" data-title="📉 拒绝干瘪发蔫" data-desc="在 25℃ 常温条件下，涂层显著降低失水速度，让叶片更不容易快速发蔫。" data-theme="info-green"><div class="label">常温失水控制</div><div class="value">显著<small> 改善</small></div><div class="desc">更适合叶菜短周期流通与陈列</div><div class="metric-bar"><span style="width:84%;background:#57b319"></span></div></div>
+                <div class="metric-card hotspot" data-title="✨ 留住翠绿与营养" data-desc="通过减缓 ROS 累积与膜脂过氧化，帮助维持叶绿素和营养品质。" data-theme="info-cyan"><div class="label">品质维持</div><div class="value">更稳<small> 定</small></div><div class="desc">颜色、营养与表观更易维持</div><div class="metric-bar"><span style="width:80%;background:#21b7cf"></span></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 幻灯片 6 -->
+        <article class="case-slide theme-gold" data-default-title="👆 互动动画图解区" data-default-desc="把鼠标悬停在左侧微观放大镜或右侧数据卡片上，了解这件“纯天然隐形防护服”的核心作用。">
+          <div class="case-head"><div class="case-kicker">热带水果案例｜天然涂层方向</div><h3>芒果的“纯天然隐形防护服”</h3><p>用壳聚糖与肉桂精油构建天然涂层，一边拦住水分流失，一边抑制炭疽病菌，让芒果在常温下更不容易长黑斑和快速软烂。</p></div>
+          <div class="case-main">
+            <div>
+              <div class="case-panel-title">天然涂层如何保护果皮</div><div class="case-panel-note">壳聚糖负责成膜，肉桂精油负责抑菌，果肉内部还会被激发出更多抗氧化酶</div>
+              <div class="case-visual">
+                <svg viewBox="0 0 440 360" class="case-svg" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M86 206 C68 148 126 88 196 86 C276 84 334 142 334 220 C334 284 280 326 210 330 C144 334 102 280 86 206 Z" fill="#f4b537"></path>
+                  <path d="M86 206 C68 148 126 88 196 86 C276 84 334 142 334 220 C334 284 280 326 210 330 C144 334 102 280 86 206 Z" fill="none" stroke="#34d399" stroke-width="4" class="pulse-glow"></path>
+                  <g class="hotspot" data-title="🕸️ 壳聚糖网络（物理屏障）" data-desc="壳聚糖在果皮表面形成天然可食薄膜，减缓呼吸与失水，是涂层的主体骨架。" data-theme="info-green">
+                    <path d="M122 154 Q188 134 272 172" fill="none" stroke="#10b981" stroke-width="14" opacity=".45"></path>
+                    <path d="M136 232 Q202 198 280 236" fill="none" stroke="#10b981" stroke-width="12" opacity=".45"></path>
+                  </g>
+                  <g class="hotspot" data-title="💧 肉桂精油（杀菌利器）" data-desc="肉桂精油帮助抑制炭疽病相关菌群，让芒果更不容易出现黑斑和腐败。" data-theme="info-orange">
+                    <circle cx="162" cy="182" r="11" fill="#ea580c"></circle><circle cx="222" cy="204" r="10" fill="#ea580c"></circle><circle cx="262" cy="166" r="9" fill="#ea580c"></circle>
+                  </g>
+                  <g class="hotspot" data-title="🦠 炭疽病菌被弹开" data-desc="果皮表面的致病菌靠近后，会受到天然抑菌层的限制，难以继续扩散。" data-theme="info-red">
+                    <path d="M346 116 L352 132 L368 138 L352 144 L346 160 L340 144 L324 138 L340 132 Z" fill="#334155"></path>
+                    <path d="M366 172 L372 188 L388 194 L372 200 L366 216 L360 200 L344 194 L360 188 Z" fill="#1e293b"></path>
+                  </g>
+                  <g class="hotspot" data-title="✨ 唤醒自身免疫（抗氧化酶）" data-desc="涂层不仅是外部防护，还能促进芒果内部抗氧化酶活性，减缓衰老。" data-theme="info-indigo">
+                    <circle cx="154" cy="256" r="14" fill="#a855f7"></circle><circle cx="208" cy="270" r="12" fill="#a855f7"></circle><text x="154" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">SOD</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="case-side">
+              <div class="case-info"><h4>👆 互动动画图解区</h4><p>把鼠标悬停在左侧微观放大镜或右侧数据卡片上，了解这件“纯天然隐形防护服”的核心作用。</p></div>
+              <div class="case-metrics">
+                <div class="metric-card hotspot" data-title="🥭 拒绝软烂如泥" data-desc="涂层能帮助果肉保持更好的硬度，减缓软化，让芒果在常温下更耐放。" data-theme="info-cyan"><div class="label">硬度维持</div><div class="value">更好<small> 保留</small></div><div class="desc">常温存放后果肉仍较紧实</div><div class="metric-bar"><span style="width:84%;background:#21b7cf"></span></div></div>
+                <div class="metric-card hotspot" data-title="📉 告别黑斑病害" data-desc="含肉桂精油的壳聚糖涂层能明显降低炭疽病发病率与病斑扩展。" data-theme="info-red"><div class="label">黑斑病菌控制</div><div class="value">显著<small> 降低</small></div><div class="desc">表皮更完整，腐败风险下降</div><div class="metric-bar"><span style="width:80%;background:#e11d48"></span></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:10px;padding:0 0 20px" id="carouselDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 结尾常规 FAQ 与说明 -->
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head"><div><div class="section-tag">常见问题</div><h2 class="section-title">服务怎么理解，边界怎么把握</h2></div></div>
+    <div class="faq">
+      <div class="faq-item"><strong>平台是不是替企业做最终技术决策？</strong><p>不是。平台更像成果转化前端的协同者，帮助双方在低成本阶段完成初步判断、沟通和推进。</p></div>
+      <div class="faq-item"><strong>平台是不是要求企业无条件陪着试错？</strong><p>不是。试用验证应当是小范围、可回退、有明确目标的验证动作，核心是尽早识别不适配风险，减少后续更高成本的错误投入。</p></div>
+      <div class="faq-item"><strong>平台为什么有价值？</strong><p>科研团队更擅长技术纵深，企业更关心应用结果，平台的价值在于把成果表达、需求翻译、试用组织和反馈整理这几个前端环节连接起来。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-title">江西雨后方舟食品科技有限公司</div><div class="footer-text">聚焦绿色保鲜包装成果转化与场景应用，致力于让真正有价值的创新被看见、被验证、被应用。</div></div>
+      <div><div class="footer-title">核心栏目</div><div class="footer-list"><a href="index.html">首页</a><a href="scenarios.html">应用场景</a><a href="cooperation.html">合作模式</a></div></div>
+      <div><div class="footer-title">信息入口</div><div class="footer-list"><a href="news.html">新闻动态</a><a href="contact.html">联系我们</a><a href="contact.html">合作咨询</a></div></div>
+      <div><div class="footer-title">当前阶段说明</div><div class="footer-text">成果与服务页重点用于讲清平台能做什么、不能做什么，以及现阶段更适合先做哪些轻量合作。</div></div>
+    </div>
+    <div class="footer-bottom"><div>© 2026 江西雨后方舟食品科技有限公司</div><div>Services Carousel Page</div></div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+
+<!-- ==========================================
+     新增：科研服务模块交互脚本 (含点击锁定/解锁逻辑)
+=========================================== -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const rsStateDefault = document.getElementById('rs-state-default');
+  const stageConfigs = [
+    {
+      key: 'state-1',
+      arrow: document.getElementById('rs-arrow-1'),
+      state: document.getElementById('rs-state-1'),
+      nodes: [document.getElementById('rs-node-1'), document.getElementById('rs-node-2')]
+    },
+    {
+      key: 'state-2',
+      arrow: document.getElementById('rs-arrow-2'),
+      state: document.getElementById('rs-state-2'),
+      nodes: [document.getElementById('rs-node-2'), document.getElementById('rs-node-3')]
+    },
+    {
+      key: 'state-3',
+      arrow: document.getElementById('rs-arrow-3'),
+      state: document.getElementById('rs-state-3'),
+      nodes: [document.getElementById('rs-node-3'), document.getElementById('rs-node-4')]
+    },
+    {
+      key: 'state-4',
+      arrow: document.getElementById('rs-arrow-4'),
+      state: document.getElementById('rs-state-4'),
+      nodes: [document.getElementById('rs-node-4'), document.getElementById('rs-node-5')]
+    }
+  ].filter(item => item.arrow && item.state);
+
+  let lockedKey = null;
+
+  const resetResearchStates = () => {
+    stageConfigs.forEach(({ arrow, state, nodes }) => {
+      arrow.classList.remove('hovered', 'locked');
+      state.classList.remove('active');
+      nodes.forEach(node => node && node.classList.remove('highlighted'));
+    });
+    rsStateDefault?.classList.add('active');
+  };
+
+  const activateResearchState = (targetKey, mode = 'hover') => {
+    rsStateDefault?.classList.remove('active');
+    stageConfigs.forEach(({ key, arrow, state, nodes }) => {
+      const isTarget = key === targetKey;
+      arrow.classList.toggle('hovered', isTarget && mode === 'hover');
+      arrow.classList.toggle('locked', isTarget && mode === 'locked');
+      state.classList.toggle('active', isTarget);
+      nodes.forEach(node => node && node.classList.toggle('highlighted', isTarget));
+    });
+  };
+
+  if (stageConfigs.length) {
+    stageConfigs.forEach(({ key, arrow }) => {
+      arrow.addEventListener('mouseenter', () => {
+        if (lockedKey) return;
+        activateResearchState(key, 'hover');
+      });
+
+      arrow.addEventListener('mouseleave', () => {
+        if (lockedKey) return;
+        resetResearchStates();
+      });
+
+      arrow.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (lockedKey === key) {
+          lockedKey = null;
+          resetResearchStates();
+        } else {
+          lockedKey = key;
+          activateResearchState(key, 'locked');
+        }
+      });
+    });
+
+    document.addEventListener('click', () => {
+      if (!lockedKey) return;
+      lockedKey = null;
+      resetResearchStates();
+    });
+
+    resetResearchStates();
+  }
+  
+  // ========== 新增导航栏及下拉菜单 JS 逻辑 ==========
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navMenu = document.getElementById('navMenu');
+  const servicesMenu = document.querySelector('.nav-item.has-dropdown');
+  const servicesTrigger = document.getElementById('servicesTrigger');
+
+  menuToggle?.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+  });
+
+  servicesTrigger?.addEventListener('click', () => {
+    if (window.innerWidth <= 920) {
+      servicesMenu.classList.toggle('open');
+      servicesTrigger.classList.toggle('is-open');
+      servicesTrigger.setAttribute('aria-expanded', servicesMenu.classList.contains('open') ? 'true' : 'false');
+    }
+  });
+
+  // 处理下拉菜单中的锚点跳转
+  document.querySelectorAll('.submenu a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (event) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      event.preventDefault();
+      // 移动端点击后收起菜单
+      if (window.innerWidth <= 920) {
+        navMenu.classList.remove('open');
+        servicesMenu.classList.remove('open');
+        servicesTrigger.classList.remove('is-open');
+        servicesTrigger.setAttribute('aria-expanded', 'false');
+      }
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // 点击外部收起移动端菜单
+  document.addEventListener('click', (event) => {
+    if (window.innerWidth > 920) return;
+    if (servicesMenu && !servicesMenu.contains(event.target) && menuToggle && !menuToggle.contains(event.target) && navMenu && !navMenu.contains(event.target)) {
+      servicesMenu.classList.remove('open');
+      servicesTrigger?.classList.remove('is-open');
+      servicesTrigger?.setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+</script>
+</body>
+</html>

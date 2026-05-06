@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>江西雨后方舟食品科技有限公司｜新闻动态</title>
+  <meta name="description" content="行业政策前沿与公司阶段发展动态。" />
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    /* ==============================================================
+       新增样式：同步 index.html 导航栏及下拉菜单样式
+       ============================================================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(221,232,215,.95);
+    }
+    .header-inner { min-height: 96px; display: flex; align-items: center; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo { width: 68px; height: 68px; object-fit: contain; flex: 0 0 auto; }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name-text { font-size: 22px; font-weight: 900; color: #12351a; letter-spacing: 1px; line-height: 1.1; margin: 0; }
+    .brand-sub { margin-top: 4px; font-size: 12px; letter-spacing: .08em; color: #607365; font-weight: 700; }
+
+    .menu-toggle { display: none; border: 1px solid #dde8d7; background: #fff; border-radius: 14px; width: 46px; height: 46px; font-size: 20px; cursor: pointer; }
+    .nav { margin-left: auto; display: flex; align-items: center; gap: 28px; position: relative; }
+    .nav-item { position: relative; display: flex; align-items: center; }
+    .nav a, .nav .nav-trigger {
+      font-size: 15px; font-weight: 700; color: #37523b; position: relative;
+      white-space: nowrap; background: none; border: none; padding: 0;
+      cursor: pointer; font-family: inherit;
+    }
+    .nav a::after, .nav .nav-trigger::after {
+      content: ""; position: absolute; left: 0; bottom: -8px; width: 0;
+      height: 2px; background: #4db11e; transition: .22s ease;
+    }
+    .nav a:hover, .nav .nav-trigger:hover, .nav .nav-trigger.is-open, .nav .nav-trigger.active { color: #2e7b0f; }
+    .nav a:hover::after, .nav a.active::after, .nav .nav-trigger:hover::after, .nav .nav-trigger.is-open::after, .nav .nav-trigger.active::after { width: 100%; }
+
+    .submenu {
+      position: absolute; top: calc(100% + 22px); left: -18px; min-width: 192px;
+      padding: 10px; border-radius: 18px; background: rgba(255,255,255,.98);
+      border: 1px solid rgba(221,232,215,.98); box-shadow: 0 18px 42px rgba(18,57,26,.12);
+      opacity: 0; visibility: hidden; transform: translateY(10px); transition: .22s ease; z-index: 100;
+    }
+    .submenu a { display: block; padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #37523b; }
+    .submenu a::after { display: none; }
+    .submenu a:hover { background: #f5faf2; color: #2e7b0f; }
+    .nav-item.has-dropdown:hover .submenu, .nav-item.has-dropdown.open .submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .menu-toggle { display: inline-grid; place-items: center; margin-left: auto; }
+      .nav { display: none; position: absolute; left: 16px; right: 16px; top: 86px; flex-direction: column; align-items: flex-start; background: rgba(255,255,255,.98); padding: 16px; border: 1px solid #dde8d7; border-radius: 18px; box-shadow: 0 18px 48px rgba(18,57,26,.08); z-index: 100; }
+      .nav.open { display: flex; }
+      .nav-item { width: 100%; display: block; }
+      .nav a, .nav .nav-trigger { display: block; width: 100%; text-align: left; padding: 10px 0; }
+      .submenu { position: static; min-width: auto; margin-top: 12px; padding: 8px; opacity: 1; visibility: visible; transform: none; display: none; box-shadow: none; border-radius: 14px; background: #f8fbf6; }
+      .nav-item.has-dropdown.open .submenu { display: block; }
+      .nav-item.has-dropdown:hover .submenu { display: none; }
+      .header-inner { position: relative; }
+      .brand-name-text { font-size: 19px; }
+    }
+    @media (max-width: 680px) {
+      .brand-logo { width: 58px; height: 58px; }
+      .brand-name-text { font-size: 16px; }
+    }
+
+    /* ==============================================================
+       新增样式：新闻动态首屏 - 卡片加宽加长，文字原位锁定
+       ============================================================== */
+    .news-hero-wrapper {
+      padding: 0 20px; /* 防止移动端屏幕过小时贴边 */
+    }
+    .news-hero-banner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff; /* 左边纯白底色 */
+      min-height: 520px; /* 【改动】高度加长（原400px） */
+      max-width: 1400px; /* 【改动】卡片整体加宽 */
+      width: 100%;
+      display: flex;
+      align-items: center;
+      margin: 40px auto;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    }
+    .news-hero-bg {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 60%; /* 【改动】图片宽度占比增加，尽量维持原视觉比例少裁切 */
+      z-index: 1;
+    }
+    .news-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* 保证原图长宽比绝不变形 */
+      object-position: left center;
+    }
+    .news-hero-mask {
+      position: absolute;
+      inset: 0;
+      /* 【改动】只在图片最左侧 25% 的区域施加少量白色渐变蒙版融合 */
+      background: linear-gradient(to right, #ffffff 0%, rgba(255,255,255,0) 25%);
+      z-index: 2;
+    }
+    .news-hero-container {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      /* 借用原本的 container 宽度，确保文字起始点锚定不变 */
+    }
+    .news-hero-content {
+      width: 50%;
+      padding: 0 60px; /* 【改动】保持与原来一致的缩进感 */
+    }
+    .news-hero-content .eyebrow {
+      color: #b8906f; 
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+    .news-hero-content .page-title {
+      font-size: 38px;
+      color: #333333;
+      margin-top: 0;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .news-hero-content .page-desc {
+      font-size: 16px;
+      color: #555555;
+      line-height: 1.8;
+      margin: 0;
+    }
+    /* 移动端适配 */
+    @media (max-width: 768px) {
+      .news-hero-banner {
+        flex-direction: column;
+        min-height: auto;
+        margin: 20px auto;
+        border-radius: 8px;
+      }
+      .news-hero-bg {
+        position: relative;
+        width: 100%;
+        height: 280px; /* 移动端也相应增高 */
+        order: -1;
+      }
+      .news-hero-mask {
+        background: linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 30%);
+      }
+      .news-hero-content {
+        width: 100%;
+        padding: 30px;
+      }
+      .news-hero-content .page-title {
+        font-size: 28px;
+      }
+    }
+
+    /* ==============================================================
+       保留样式：行业动态列表
+       ============================================================== */
+    .news-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .news-item {
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
+      padding: 20px 24px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: flex-start;
+    }
+    .news-item:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transform: translateY(-2px);
+      border-color: #d1bfae; 
+    }
+    .news-item a {
+      text-decoration: none;
+      color: #333333;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      display: block;
+      width: 100%;
+    }
+    .news-item a:hover {
+      color: #b8906f; 
+    }
+    .news-tag {
+      display: inline-block;
+      background: #f4f4f4;
+      color: #666666;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-right: 16px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .news-icon {
+      margin-left: auto;
+      color: #bbbbbb;
+      transition: color 0.3s;
+    }
+    .news-item:hover .news-icon {
+      color: #b8906f;
+    }
+
+    /* ==============================================================
+       保留样式：公司动态图片轮播
+       ============================================================== */
+    .carousel-wrapper {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      background: #fafafa;
+      border: 1px solid #eee;
+    }
+    .carousel-track-container {
+      overflow: hidden;
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 480px;
+      object-fit: contain; 
+      display: block;
+      background-color: #ffffff;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.8);
+      color: #333;
+      border: 1px solid #eaeaea;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .carousel-btn:hover {
+      background: #ffffff;
+      color: #b8906f;
+      transform: translateY(-50%) scale(1.05);
+    }
+    .carousel-btn.prev {
+      left: 16px;
+    }
+    .carousel-btn.next {
+      right: 16px;
+    }
+    .carousel-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+      background: rgba(0,0,0,0.3);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: all 0.3s;
+    }
+    .dot.active {
+      background: #ffffff;
+      transform: scale(1.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container topbar-inner"><div>绿色保鲜包装成果转化与场景应用平台</div><div>让阶段推进被看见，也让合作方更安心</div></div></div>
+  
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <img class="brand-logo" src="assets/logo.png" alt="雨后方舟 logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2QzZTNkMCIvPjwvc3ZnPg=='">
+        <div class="brand-text">
+          <div class="brand-name-text">江西雨后方舟食品科技有限公司</div>
+          <div class="brand-sub">GREEN PRESERVATION · TECHNOLOGY TRANSFORMATION · SCENE MATCHING</div>
+        </div>
+      </a>
+
+      <button class="menu-toggle" aria-label="切换菜单">☰</button>
+
+      <nav class="nav" id="navMenu">
+        <div class="nav-item has-dropdown">
+          <!-- 这里取消了 active 类，将其移至新闻动态 -->
+          <button class="nav-trigger" type="button" id="homeTrigger" aria-expanded="false">首页</button>
+          <div class="submenu" aria-label="首页子菜单">
+            <!-- 已修复：增加 index.html 前缀使其在新闻页也能正确跳回首页锚点 -->
+            <a href="index.html#brand-vision">品牌主张</a>
+            <a href="index.html#about-us">关于我们</a>
+            <a href="index.html#platform-intro">平台支撑</a>
+          </div>
+        </div>
+        <a href="services.html">成果与服务</a>
+        <a href="scenarios.html">应用场景</a>
+        <a href="cooperation.html">合作模式</a>
+        <a class="active" href="news.html">新闻动态</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 经过美化的首屏 Banner (外加包裹层，内加对齐层) -->
+  <section class="news-hero-wrapper">
+    <div class="news-hero-banner">
+      <!-- 图片容器居右侧，已加长加宽，通过少量渐变融合左侧白色 -->
+      <div class="news-hero-bg">
+        <img src="assets/习近平讲话.png" alt="习近平讲话图">
+        <div class="news-hero-mask"></div>
+      </div>
+      
+      <!-- 内部再套一个 container 容器，保证内部文本左边界永远和下方列表一致 -->
+      <div class="container news-hero-container">
+        <div class="news-hero-content">
+          <div class="eyebrow">新闻动态</div>
+          <h1 class="page-title">关注行业前沿与公司成长</h1>
+          <p class="page-desc">聚合绿色包装/低碳减塑/科研成果转化领域的宏观政策导向与国际趋势，<br>同时公开公司阶段性发展成果与活动纪要，沉淀每一步坚实印记。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 上半部分：行业动态 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">行业动态</div>
+          <h2 class="section-title">宏观政策与国际趋势</h2>
+        </div>
+      </div>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-tag">行业报告</span>
+          <a href="https://www.baidu.com/s?wd=我国及部分省市绿色包装行业相关政策：引导企业选择绿色材料、采用绿色包装等_观研报告网" target="_blank">我国及部分省市绿色包装行业相关政策：引导企业选择绿色材料、采用绿色包装等_观研报告网</a>
+          <span class="news-icon">↗</span>
+        </li>
+        <li class="news-item">
+          <span class="news-tag">行业文献</span>
+          <a href="assets/全球化学品法规.pdf" target="_blank">全球化学品法规分析报告.pdf</a>
+          <span class="news-icon">↗</span>
+        </li>
+        <li class="news-item">
+          <span class="news-tag">政府公开</span>
+          <a href="https://www.most.gov.cn/" target="_blank">《中国科技成果转化年度报告2025》发布</a>
+          <span class="news-icon">↗</span>
+        </li>
+        <li class="news-item">
+          <span class="news-tag">欧盟新规</span>
+          <a href="https://environment.ec.europa.eu/topics/waste-and-recycling/packaging-waste/packaging-packaging-waste-regulation_en" target="_blank">Packaging & Packaging Waste Regulation - European Commission</a>
+          <span class="news-icon">↗</span>
+        </li>
+        <li class="news-item">
+          <span class="news-tag">国际要闻</span>
+          <a href="https://www.reuters.com/world/europe/eu-reaches-deal-reduce-plastic-waste-packaging-2024-03-05/" target="_blank">EU provisionally agrees on law to cut packaging waste | Reuters</a>
+          <span class="news-icon">↗</span>
+        </li>
+        <li class="news-item">
+          <span class="news-tag">部委通知</span>
+          <a href="https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/qtwj/qtwj2025/202505/t20250514_193572.html" target="_blank">科技部办公厅 财政部办公厅关于开展2024年度科技成果转化年度统计调查工作的通知-中华人民共和国科学技术部</a>
+          <span class="news-icon">↗</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 下半部分：公司发展动态 -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">公司发展</div>
+          <h2 class="section-title">团队风采与阶段节点</h2>
+        </div>
+      </div>
+      
+      <!-- 轮播图模块 -->
+      <div class="carousel-wrapper">
+        <div class="carousel-track-container">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide"><img src="assets/团队合影.png" alt="团队合影"></div>
+            <div class="carousel-slide"><img src="assets/竞赛合影.png" alt="竞赛合影"></div>
+            <div class="carousel-slide"><img src="assets/实验室研发.png" alt="实验室研发"></div>
+            <div class="carousel-slide"><img src="assets/unnamed.jpg" alt="企业营业执照"></div>
+          </div>
+        </div>
+        <button class="carousel-btn prev" id="carouselPrev" aria-label="上一张">‹</button>
+        <button class="carousel-btn next" id="carouselNext" aria-label="下一张">›</button>
+        <div class="carousel-dots" id="carouselDots">
+          <!-- JS 自动生成指示点 -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">江西雨后方舟食品科技有限公司</div>
+          <div class="footer-text">聚焦绿色保鲜包装成果转化与场景应用，致力于让真正有价值的创新被看见、被验证、被应用。</div>
+        </div>
+        <div>
+          <div class="footer-title">核心栏目</div>
+          <div class="footer-list">
+            <a href="services.html">成果与服务</a>
+            <a href="cooperation.html">合作模式</a>
+            <a href="contact.html">联系我们</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">信息入口</div>
+          <div class="footer-list"><a href="contact.html">合作咨询</a></div>
+        </div>
+        <div>
+          <div class="footer-title">说明</div>
+          <div class="footer-text">新闻动态页更适合持续累积阶段进展和合作信息，帮助网站形成“持续推进”的感觉。</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 江西雨后方舟食品科技有限公司</div>
+        <div>News Page</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  
+  <script>
+    // ========== 新增：同步首页的导航栏与下拉菜单交互逻辑 ==========
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navMenu = document.getElementById('navMenu');
+    const homeMenu = document.querySelector('.nav-item.has-dropdown');
+    const homeTrigger = document.getElementById('homeTrigger');
+
+    menuToggle?.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    homeTrigger?.addEventListener('click', () => {
+      if (window.innerWidth <= 920) {
+        homeMenu.classList.toggle('open');
+        homeTrigger.classList.toggle('is-open');
+        homeTrigger.setAttribute('aria-expanded', homeMenu.classList.contains('open') ? 'true' : 'false');
+      }
+    });
+
+    document.querySelectorAll('.submenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 920) {
+          navMenu.classList.remove('open');
+          if (homeMenu) homeMenu.classList.remove('open');
+          if (homeTrigger) {
+            homeTrigger.classList.remove('is-open');
+            homeTrigger.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (window.innerWidth > 920) return;
+      if (homeMenu && !homeMenu.contains(event.target) && menuToggle && !menuToggle.contains(event.target) && navMenu && !navMenu.contains(event.target)) {
+        homeMenu.classList.remove('open');
+        if (homeTrigger) {
+          homeTrigger.classList.remove('is-open');
+          homeTrigger.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+
+    // ========== 原有：图片轮播交互逻辑 ==========
+    document.addEventListener('DOMContentLoaded', () => {
+      const track = document.getElementById('carouselTrack');
+      const slides = Array.from(track.children);
+      const nextButton = document.getElementById('carouselNext');
+      const prevButton = document.getElementById('carouselPrev');
+      const dotsNav = document.getElementById('carouselDots');
+      
+      let currentIndex = 0;
+
+      // 创建指示点
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.classList.add('dot');
+        if (index === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => moveToSlide(index));
+        dotsNav.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsNav.children);
+
+      // 移动到指定幻灯片
+      const moveToSlide = (index) => {
+        if(index < 0) index = slides.length - 1;
+        if(index >= slides.length) index = 0;
+        
+        track.style.transform = 'translateX(-' + index * 100 + '%)';
+        dots[currentIndex].classList.remove('active');
+        dots[index].classList.add('active');
+        currentIndex = index;
+      };
+
+      // 按钮点击事件
+      nextButton.addEventListener('click', () => moveToSlide(currentIndex + 1));
+      prevButton.addEventListener('click', () => moveToSlide(currentIndex - 1));
+
+      // 自动播放（每 4 秒切换一次）
+      let autoPlayInterval = setInterval(() => moveToSlide(currentIndex + 1), 4000);
+
+      // 鼠标悬停时暂停自动播放，离开时恢复
+      const carouselWrapper = document.querySelector('.carousel-wrapper');
+      carouselWrapper.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+      carouselWrapper.addEventListener('mouseleave', () => {
+        autoPlayInterval = setInterval(() => moveToSlide(currentIndex + 1), 4000);
+      });
+    });
+  </script>
+</body>
+</html>

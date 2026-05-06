@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论文科普：锁住精油，锁住新鲜</title>
+    <script src="https://unpkg.com/react@17/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .svg-element { transition: all 0.3s ease; cursor: pointer; }
+        .svg-element:hover { filter: brightness(1.1) drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        
+        /* Custom Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        @keyframes release-particle {
+            0% { transform: translate(0, 0) scale(1); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0.5); opacity: 0; }
+        }
+
+        .anim-float { animation: float 3s ease-in-out infinite; }
+        .anim-pulse-ring { animation: pulse-ring 3s infinite ease-in-out; transform-origin: center; }
+        
+        .particle {
+            animation: release-particle 4s infinite linear;
+            transform-origin: center;
+        }
+        .particle:nth-child(1) { --tx: 80px; --ty: -80px; animation-delay: 0s; }
+        .particle:nth-child(2) { --tx: -80px; --ty: 60px; animation-delay: 1s; }
+        .particle:nth-child(3) { --tx: 60px; --ty: 80px; animation-delay: 2s; }
+        .particle:nth-child(4) { --tx: -70px; --ty: -70px; animation-delay: 3s; }
+        .site-accent { color: #3f8f12; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const App = () => {
+            const [activeInfo, setActiveInfo] = React.useState(null);
+
+            const infoData = {
+                core: {
+                    title: "🧽 多孔淀粉 (海绵内芯)",
+                    desc: "就像一块微观海绵，内部布满了微小孔洞，能够把具有杀菌和抗氧化作用的植物精油牢牢吸进去，防止精油乱跑。",
+                    color: "text-amber-600",
+                    bg: "bg-amber-50"
+                },
+                shell: {
+                    title: "🛡️ 壳聚糖+海藻酸钠 (双层防弹衣)",
+                    desc: "外层包裹物。壳聚糖带正电，海藻酸钠带负电，正负相吸形成紧密的保护膜，把精油严密封锁在内部，避免过快挥发。",
+                    color: "text-blue-600",
+                    bg: "bg-blue-50"
+                },
+                calcium: {
+                    title: "🔗 钙离子交联 (加固锁)",
+                    desc: "加入钙离子后，像给外壳上了一把把锁扣，让液态的外壳彻底变成坚固的固体微胶囊。它负责控制精油的“缓释”速度。",
+                    color: "text-indigo-600",
+                    bg: "bg-indigo-50"
+                },
+                cinnamon: {
+                    title: "⚔️ 肉桂精油 (杀菌先锋)",
+                    desc: "从内部缓慢释放的肉桂精油，含有肉桂醛。它能无情刺破细菌的细胞膜，有效杀灭鸭脖上的大肠杆菌、金黄色葡萄球菌等致命病菌。",
+                    color: "text-red-500",
+                    bg: "bg-red-50"
+                },
+                pepper: {
+                    title: "🛡️ 花椒精油 (抗氧卫士)",
+                    desc: "含有丰富的天然抗氧化成分。它负责减缓肉类脂肪的氧化变质过程，防止鸭脖随着时间推移产生难闻的“哈喇味”。",
+                    color: "text-green-600",
+                    bg: "bg-green-50"
+                },
+                chartRoom: {
+                    title: "🌡️ 常温保鲜效果对比",
+                    desc: "在25℃常温下配合包装：传统鸭脖1天就开始变质发臭；而添加了固体植物精油保鲜剂的鸭脖，保质期延长到了 4 天！",
+                    color: "text-lime-700",
+                    bg: "bg-orange-50"
+                },
+                chartCold: {
+                    title: "❄️ 冷藏保鲜效果对比",
+                    desc: "在4℃冷藏条件下：传统鸭脖第5天细菌量就超标；使用了新技术的鸭脖，足足能安全存放 11 天，延长了一倍多！",
+                    color: "text-green-700",
+                    bg: "bg-cyan-50"
+                }
+            };
+
+            const defaultInfo = {
+                title: "👆 互动探索",
+                desc: "请将鼠标悬停在左侧的【微胶囊结构】或下方的【实验数据】上，了解这项保鲜黑科技的工作原理与惊人效果！",
+                color: "text-gray-600",
+                bg: "bg-gray-50"
+            };
+
+            const displayInfo = activeInfo ? infoData[activeInfo] : defaultInfo;
+
+            return (
+                <div className="min-h-screen bg-slate-50 p-6 flex justify-center font-sans text-slate-800">
+                    <div className="max-w-6xl w-full bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col theme-panel">
+                        
+                        {/* Header */}
+                        <div className="bg-gradient-to-r from-lime-500 to-green-700 p-8 text-white text-center relative overflow-hidden">
+                            <div className="relative z-10">
+                                <span className="inline-block px-3 py-1 bg-white/20 rounded-full text-sm font-medium mb-3 backdrop-blur-sm">
+                                    食品科学 | 绿色保鲜可视化案例
+                                </span>
+                                <h1 className="text-3xl md:text-4xl font-bold mb-4 drop-shadow-md">
+                                    锁住精油，锁住新鲜：卤味保鲜的可视化案例
+                                </h1>
+                                <p className="text-lime-50 text-lg max-w-3xl mx-auto">
+                                    不用化学防腐剂怎么让鸭脖保质期翻倍？科学家把天然肉桂与花椒精油锁进了<br/>
+                                    <b>“微观固体胶囊”</b>中，形成可持续释放活性成分的固体保鲜剂示范！
+                                </p>
+                            </div>
+                            {/* Decorative background shapes */}
+                            <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="10%" cy="20%" r="50" fill="white"/>
+                                    <circle cx="80%" cy="80%" r="100" fill="white"/>
+                                    <circle cx="60%" cy="-10%" r="80" fill="white"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        {/* Main Content Area */}
+                        <div className="flex flex-col lg:flex-row p-6 gap-8">
+                            
+                            {/* Left: Interactive SVG Visualization */}
+                            <div className="lg:w-1/2 flex flex-col items-center">
+                                <h2 className="text-xl font-bold text-slate-700 mb-2 flex items-center">
+                                    <i className="fas fa-microscope mr-2 text-lime-500"></i>
+                                    揭秘“固体保鲜剂”微观结构
+                                </h2>
+                                <p className="text-sm text-slate-500 mb-6 text-center">鼠标悬停结构化组件查看详细解析</p>
+                                
+                                <div className="relative w-full aspect-square max-w-md bg-slate-50 rounded-xl border border-slate-200 shadow-inner flex items-center justify-center p-4">
+                                    <svg viewBox="0 0 400 400" className="w-full h-full anim-float" xmlns="http://www.w3.org/2000/svg">
+                                        
+                                        {/* Background Glow */}
+                                        <circle cx="200" cy="200" r="160" fill="url(#glowGradient)" opacity="0.5" className="anim-pulse-ring"/>
+
+                                        {/* Particles representing slow release */}
+                                        <g opacity="0.6">
+                                            <circle cx="200" cy="200" r="8" fill="#ef4444" className="particle" />
+                                            <circle cx="200" cy="200" r="8" fill="#10b981" className="particle" />
+                                            <circle cx="200" cy="200" r="6" fill="#ef4444" className="particle" />
+                                            <circle cx="200" cy="200" r="6" fill="#10b981" className="particle" />
+                                        </g>
+
+                                        {/* 3. Outer Shell: Calcium Crosslinks */}
+                                        <circle 
+                                            cx="200" cy="200" r="140" 
+                                            fill="none" 
+                                            stroke="#6366f1" strokeWidth="8" strokeDasharray="15 10"
+                                            className="svg-element"
+                                            onMouseEnter={() => setActiveInfo('calcium')}
+                                            onMouseLeave={() => setActiveInfo(null)}
+                                        />
+                                        <circle 
+                                            cx="200" cy="200" r="145" 
+                                            fill="none" 
+                                            stroke="#818cf8" strokeWidth="2"
+                                        />
+
+                                        {/* 2. Middle Layer: Chitosan & Alginate */}
+                                        <circle 
+                                            cx="200" cy="200" r="130" 
+                                            fill="#bfdbfe" opacity="0.8"
+                                            stroke="#3b82f6" strokeWidth="4"
+                                            className="svg-element"
+                                            onMouseEnter={() => setActiveInfo('shell')}
+                                            onMouseLeave={() => setActiveInfo(null)}
+                                        />
+                                        <text x="200" y="95" textAnchor="middle" fill="#1d4ed8" fontSize="12" fontWeight="bold" pointerEvents="none">正负电荷包裹层</text>
+
+                                        {/* 1. Inner Core: Porous Starch */}
+                                        <path 
+                                            d="M 200 80 
+                                               C 240 80, 270 90, 290 120 
+                                               C 310 150, 320 180, 310 220 
+                                               C 300 260, 280 290, 240 310 
+                                               C 190 330, 140 310, 110 270 
+                                               C 80 230, 90 150, 120 120 
+                                               C 150 90, 170 80, 200 80 Z" 
+                                            fill="#fef3c7" 
+                                            stroke="#f59e0b" strokeWidth="3"
+                                            className="svg-element"
+                                            onMouseEnter={() => setActiveInfo('core')}
+                                            onMouseLeave={() => setActiveInfo(null)}
+                                        />
+                                        
+                                        {/* Starch Pores (Visual details) */}
+                                        <g opacity="0.3" pointerEvents="none">
+                                            <circle cx="160" cy="140" r="12" fill="#d97706"/>
+                                            <circle cx="240" cy="150" r="18" fill="#d97706"/>
+                                            <circle cx="140" cy="220" r="22" fill="#d97706"/>
+                                            <circle cx="260" cy="240" r="15" fill="#d97706"/>
+                                            <circle cx="200" cy="270" r="14" fill="#d97706"/>
+                                            <circle cx="210" cy="120" r="10" fill="#d97706"/>
+                                        </g>
+
+                                        {/* Essential Oil Drops */}
+                                        {/* Cinnamon (Red) */}
+                                        <g 
+                                            className="svg-element"
+                                            onMouseEnter={() => setActiveInfo('cinnamon')}
+                                            onMouseLeave={() => setActiveInfo(null)}
+                                        >
+                                            <circle cx="160" cy="140" r="8" fill="#ef4444"/>
+                                            <circle cx="245" cy="155" r="7" fill="#ef4444"/>
+                                            <circle cx="145" cy="225" r="9" fill="#ef4444"/>
+                                            <circle cx="205" cy="275" r="6" fill="#ef4444"/>
+                                        </g>
+                                        
+                                        {/* Zanthoxylum/Pepper (Green) */}
+                                        <g 
+                                            className="svg-element"
+                                            onMouseEnter={() => setActiveInfo('pepper')}
+                                            onMouseLeave={() => setActiveInfo(null)}
+                                        >
+                                            <circle cx="150" cy="130" r="6" fill="#10b981"/>
+                                            <circle cx="230" cy="145" r="8" fill="#10b981"/>
+                                            <circle cx="130" cy="215" r="7" fill="#10b981"/>
+                                            <circle cx="265" cy="235" r="8" fill="#10b981"/>
+                                            <circle cx="195" cy="265" r="7" fill="#10b981"/>
+                                            <circle cx="215" cy="125" r="5" fill="#10b981"/>
+                                            <circle cx="200" cy="190" r="15" fill="#10b981" opacity="0.8"/>
+                                            <circle cx="185" cy="180" r="12" fill="#ef4444" opacity="0.8"/>
+                                            <circle cx="215" cy="205" r="10" fill="#ef4444" opacity="0.8"/>
+                                        </g>
+
+                                        <text x="200" y="200" textAnchor="middle" dominantBaseline="middle" fill="#fff" fontSize="14" fontWeight="bold" pointerEvents="none" style={{textShadow: "1px 1px 2px rgba(0,0,0,0.5)"}}>
+                                            精油分子
+                                        </text>
+
+                                        <defs>
+                                            <radialGradient id="glowGradient" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stopColor="#57b319" stopOpacity="0.4" />
+                                                <stop offset="100%" stopColor="#57b319" stopOpacity="0" />
+                                            </radialGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            {/* Right: Info Panel & Results */}
+                            <div className="lg:w-1/2 flex flex-col gap-6">
+                                
+                                {/* Dynamic Info Box */}
+                                <div className={`p-6 rounded-xl border transition-all duration-300 shadow-sm ${displayInfo.bg} border-slate-200 min-h-[160px] flex flex-col justify-center`}>
+                                    <h3 className={`text-xl font-bold mb-3 ${displayInfo.color}`}>
+                                        {displayInfo.title}
+                                    </h3>
+                                    <p className="text-slate-700 leading-relaxed text-[1.05rem]">
+                                        {displayInfo.desc}
+                                    </p>
+                                </div>
+
+                                <hr className="border-slate-200" />
+
+                                {/* Results Charts */}
+                                <div>
+                                    <h2 className="text-xl font-bold text-slate-700 mb-4 flex items-center">
+                                        <i className="fas fa-chart-bar mr-2 text-lime-500"></i>
+                                        延长保质期表现 (配合无氧气调包装)
+                                    </h2>
+                                    
+                                    <div className="space-y-5">
+                                        {/* Chart 1: Room Temp */}
+                                        <div 
+                                            className="group cursor-pointer"
+                                            onMouseEnter={() => setActiveInfo('chartRoom')}
+                                            onMouseLeave={() => setActiveInfo(null)}
+                                        >
+                                            <div className="flex justify-between text-sm mb-1 text-slate-600 font-medium">
+                                                <span>常温 (25℃) 存放</span>
+                                                <span className="text-lime-700 font-bold">延长至 4 倍！</span>
+                                            </div>
+                                            <div className="relative h-8 bg-slate-100 rounded-full overflow-hidden flex items-center border border-slate-200">
+                                                <div className="absolute top-0 left-0 h-full bg-slate-300 w-1/4 flex items-center px-2 group-hover:bg-slate-400 transition-colors">
+                                                    <span className="text-xs text-slate-700 font-bold z-10">传统包装: 1天</span>
+                                                </div>
+                                                <div className="absolute top-0 left-0 h-full bg-gradient-to-r from-amber-400 to-lime-500 w-full flex items-center justify-end px-3 transform scale-x-0 origin-left transition-transform duration-1000 group-hover:scale-x-100 opacity-90">
+                                                    <span className="text-xs text-white font-bold drop-shadow-md">新技术: 4天</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Chart 2: Cold Storage */}
+                                        <div 
+                                            className="group cursor-pointer"
+                                            onMouseEnter={() => setActiveInfo('chartCold')}
+                                            onMouseLeave={() => setActiveInfo(null)}
+                                        >
+                                            <div className="flex justify-between text-sm mb-1 text-slate-600 font-medium">
+                                                <span>冷藏 (4℃) 存放</span>
+                                                <span className="text-green-700 font-bold">超长待机 11 天！</span>
+                                            </div>
+                                            <div className="relative h-8 bg-slate-100 rounded-full overflow-hidden flex items-center border border-slate-200">
+                                                <div className="absolute top-0 left-0 h-full bg-slate-300 w-[45%] flex items-center px-2 group-hover:bg-slate-400 transition-colors">
+                                                    <span className="text-xs text-slate-700 font-bold z-10">传统包装: 5天</span>
+                                                </div>
+                                                <div className="absolute top-0 left-0 h-full bg-gradient-to-r from-green-400 to-emerald-600 w-full flex items-center justify-end px-3 transform scale-x-0 origin-left transition-transform duration-1000 group-hover:scale-x-100 opacity-90">
+                                                    <span className="text-xs text-white font-bold drop-shadow-md">新技术: 11天</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Application & Value Tags */}
+                                <div className="mt-4 flex flex-wrap gap-2">
+                                    <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium border border-green-200">
+                                        <i className="fas fa-leaf mr-1"></i> 纯天然植物提取
+                                    </span>
+                                    <span className="px-3 py-1 bg-lime-100 text-lime-700 rounded-full text-sm font-medium border border-lime-200">
+                                        <i className="fas fa-drumstick-bite mr-1"></i> 熟食卤味保鲜
+                                    </span>
+                                    <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200">
+                                        <i className="fas fa-ban mr-1"></i> 零化学防腐剂
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Footer / Limitations */}
+                        <div className="bg-emerald-50 p-6 text-sm text-slate-600 flex items-start gap-3 border-t border-emerald-100">
+                            <i className="fas fa-info-circle text-green-500 mt-1"></i>
+                            <p>
+                                <strong>科研局限与挑战：</strong> 虽然这项技术天然且高效，但植物精油成本相对较高。同时，精油本身自带天然香味（如肉桂和花椒味），虽然被包裹起来缓慢释放，但在商业化应用时，仍需测试它是否会影响食品原本风味的纯正性。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

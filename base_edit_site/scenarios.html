@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>江西雨后方舟食品科技有限公司｜应用场景</title>
+  <meta name="description" content="覆盖鲜果保鲜、鲜切即配、零售终端、高湿环境及熟食短保等六大核心应用场景。" />
+  
+  <!-- 保留外部样式表 -->
+  <link rel="stylesheet" href="site.css" />
+  
+  <style>
+    /* =======================================================
+       同步自 index.html 的导航栏专属样式 
+       ======================================================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(221,232,215,.95);
+    }
+    .header-inner { min-height: 96px; display: flex; align-items: center; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none;}
+    .brand-logo { width: 68px; height: 68px; object-fit: contain; flex: 0 0 auto; }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name-text { font-size: 22px; font-weight: 900; color: #12351a; letter-spacing: 1px; line-height: 1.1; margin: 0; }
+    .brand-sub { margin-top: 4px; font-size: 12px; letter-spacing: .08em; color: #607365; font-weight: 700; }
+
+    .menu-toggle { display: none; border: 1px solid #dde8d7; background: #fff; border-radius: 14px; width: 46px; height: 46px; font-size: 20px; cursor: pointer; }
+    .nav { margin-left: auto; display: flex; align-items: center; gap: 28px; position: relative; }
+    .nav-item { position: relative; display: flex; align-items: center; }
+    .nav a, .nav .nav-trigger {
+      font-size: 15px; font-weight: 700; color: #37523b; position: relative; white-space: nowrap; background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; text-decoration: none;
+    }
+    .nav a::after, .nav .nav-trigger::after {
+      content: ""; position: absolute; left: 0; bottom: -8px; width: 0; height: 2px; background: #4db11e; transition: .22s ease;
+    }
+    .nav a:hover, .nav .nav-trigger:hover, .nav .nav-trigger.is-open, .nav .nav-trigger.active, .nav a.active {
+      color: #2e7b0f;
+    }
+    .nav a:hover::after, .nav a.active::after, .nav .nav-trigger:hover::after, .nav .nav-trigger.is-open::after, .nav .nav-trigger.active::after {
+      width: 100%;
+    }
+
+    .submenu {
+      position: absolute; top: calc(100% + 22px); left: -18px; min-width: 192px; padding: 10px; border-radius: 18px; background: rgba(255,255,255,.98); border: 1px solid rgba(221,232,215,.98); box-shadow: 0 18px 42px rgba(18,57,26,.12); opacity: 0; visibility: hidden; transform: translateY(10px); transition: .22s ease; z-index: 100;
+    }
+    .submenu a { display: block; padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #37523b; }
+    .submenu a::after { display: none; }
+    .submenu a:hover { background: #f5faf2; color: #2e7b0f; }
+    .nav-item.has-dropdown:hover .submenu, .nav-item.has-dropdown.open .submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    /* 响应式导航适配 */
+    @media (max-width: 920px) {
+      .menu-toggle { display: inline-grid; place-items: center; margin-left: auto; }
+      .nav { display: none; position: absolute; left: 16px; right: 16px; top: 86px; flex-direction: column; align-items: flex-start; background: rgba(255,255,255,.98); padding: 16px; border: 1px solid #dde8d7; border-radius: 18px; box-shadow: 0 18px 48px rgba(18,57,26,.08); z-index: 99; }
+      .nav.open { display: flex; }
+      .nav-item { width: 100%; display: block; }
+      .nav a, .nav .nav-trigger { display: block; width: 100%; text-align: left; padding: 8px 0; }
+      .submenu { position: static; min-width: auto; margin-top: 12px; padding: 8px; opacity: 1; visibility: visible; transform: none; display: none; box-shadow: none; border-radius: 14px; background: #f8fbf6; }
+      .nav-item.has-dropdown.open .submenu { display: block; }
+      .nav-item.has-dropdown:hover .submenu { display: none; }
+      .header-inner { position: relative; }
+      .brand-name-text { font-size: 19px; }
+    }
+    @media (max-width: 680px) {
+      .brand-logo { width: 58px; height: 58px; }
+      .brand-name-text { font-size: 16px; }
+    }
+
+    /* =======================================================
+       本页面原有的核心样式保留
+       ======================================================= */
+    :root {
+      --primary-color: #22c55e;
+      --primary-dark: #16a34a; 
+      --primary-light: #86efac;
+      --primary-bg: #f0fdf4;  
+      --bg-color: #ffffff;    
+      --surface-color: #ffffff;
+      --text-main: #333333;   
+      --text-muted: #666666;
+      --border-color: #eaeaea;
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 20px 40px -10px rgba(22, 163, 74, 0.12);
+    }
+
+    .scenarios-wrapper { background-color: var(--bg-color); color: var(--text-main); font-family: inherit; line-height: 1.6; }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ====== Hero ====== */
+    .page-hero { position: relative; padding: 80px 0 60px; background: linear-gradient(135deg, #ffffff 0%, var(--primary-bg) 100%); overflow: hidden; text-align: center; border-bottom: 1px solid var(--border-color); }
+    .page-hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(34,197,94,0.04) 0%, transparent 60%); animation: rotateBg 40s linear infinite; z-index: 0; }
+    @keyframes rotateBg { 100% { transform: rotate(360deg); } }
+    .page-hero-shell { position: relative; z-index: 1; max-width: 800px; margin: 0 auto;}
+    .eyebrow { display: inline-block; padding: 6px 16px; background: rgba(34,197,94,0.1); color: var(--primary-dark); border-radius: 30px; font-size: 0.875rem; font-weight: 600; margin-bottom: 20px; letter-spacing: 1px;}
+    .page-title { font-size: 2.5rem; font-weight: 800; line-height: 1.3; margin-bottom: 24px; color: #111; letter-spacing: -0.02em;}
+    .page-desc { font-size: 1.125rem; color: var(--text-muted); margin-bottom: 40px; }
+
+    /* ====== 卡片区域 ====== */
+    .section-cards { padding: 80px 0; background-color: var(--bg-color); }
+    .section-muted { background-color: #fafafa; border-top: 1px solid var(--border-color); padding: 80px 0;}
+    .section-head { text-align: center; margin-bottom: 56px; max-width: 700px; margin-inline: auto; }
+    .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 16px; color: #111; }
+    
+    .scenarios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; }
+
+    .scenario-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 32px; position: relative; overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); display: flex; flex-direction: column; z-index: 1; }
+    .scenario-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--primary-light); }
+    .sc-bg-shape { position: absolute; right: -30px; top: -30px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%); border-radius: 50%; z-index: -1; transition: var(--transition); }
+    .scenario-card:hover .sc-bg-shape { transform: scale(1.6); background: radial-gradient(circle, rgba(34,197,94,0.12) 0%, transparent 70%); }
+    .sc-header { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 24px; }
+    .sc-icon { width: 56px; height: 56px; flex-shrink: 0; background: var(--primary-bg); color: var(--primary-dark); border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+    .scenario-card:hover .sc-icon { background: var(--primary-color); color: #ffffff; transform: scale(1.05) rotate(-5deg); }
+    .sc-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 6px 0; color: #222; line-height: 1.3;}
+    .sc-object { font-size: 0.875rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+    .sc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tag { font-size: 0.75rem; font-weight: 600; padding: 6px 12px; border-radius: 30px; background: #f5f5f5; color: #555; border: 1px solid #e0e0e0; transition: var(--transition); }
+    .scenario-card:hover .tag { background: var(--primary-bg); border-color: rgba(34,197,94,0.3); color: var(--primary-dark); }
+    .sc-details { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+    .detail-block { background: #fcfcfc; padding: 16px 20px; border-radius: 8px; border: 1px solid #f0f0f0; transition: background 0.3s; }
+    .scenario-card:hover .detail-block { background: #fafafa; border-color: #eaeaea; }
+    .detail-title { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .detail-title::before { content: ''; width: 4px; height: 12px; background: var(--primary-color); border-radius: 2px; }
+    .detail-list { list-style: none; padding: 0; margin: 0; }
+    .detail-list li { font-size: 0.875rem; color: #444; margin-bottom: 8px; position: relative; padding-left: 16px; line-height: 1.5; }
+    .detail-list li::before { content: '•'; position: absolute; left: 0; color: var(--primary-dark); font-weight: bold; }
+    .detail-list li:last-child { margin-bottom: 0; }
+
+    /* ====== 表格区域 ====== */
+    .table-wrapper { background: var(--surface-color); border-radius: 12px; border: 1px solid var(--border-color); overflow-x: auto; box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; text-align: left; min-width: 800px; }
+    th { background: #f9f9f9; padding: 18px 24px; font-weight: 600; color: #222; border-bottom: 2px solid var(--border-color); font-size: 0.95rem; }
+    td { padding: 18px 24px; border-bottom: 1px solid var(--border-color); color: #555; font-size: 0.95rem; vertical-align: top;}
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: var(--primary-bg); }
+    .td-highlight { font-weight: 600; color: var(--primary-dark); }
+    
+    @media (max-width: 768px) {
+      .page-title { font-size: 2rem; }
+      .scenarios-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 顶部信息栏 ================= -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>绿色保鲜包装成果转化与应用对接平台</div>
+      <div>让有价值的创新走出实验室，进入真实场景</div>
+    </div>
+  </div>
+
+  <!-- ================= 同步自 index.html 的主导航栏 ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <img class="brand-logo" src="assets/logo.png" alt="雨后方舟 logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2QzZTNkMCIvPjwvc3ZnPg=='">
+        <div class="brand-text">
+          <div class="brand-name-text">江西雨后方舟食品科技有限公司</div>
+          <div class="brand-sub">GREEN PRESERVATION · TECHNOLOGY TRANSFORMATION · SCENE MATCHING</div>
+        </div>
+      </a>
+
+      <button class="menu-toggle" aria-label="切换菜单">☰</button>
+
+      <nav class="nav" id="navMenu">
+        <div class="nav-item has-dropdown">
+          <button class="nav-trigger" type="button" id="homeTrigger" aria-expanded="false">首页</button>
+          <div class="submenu" aria-label="首页子菜单">
+            <!-- 注意这里加了 index.html 前缀，确保跨页锚点正常跳转 -->
+            <a href="index.html#brand-vision">品牌主张</a>
+            <a href="index.html#about-us">关于我们</a>
+            <a href="index.html#platform-intro">平台支撑</a>
+          </div>
+        </div>
+        <a href="services.html">成果与服务</a>
+        <!-- 本页为应用场景页，设定 active 状态 -->
+        <a class="active" href="scenarios.html">应用场景</a>
+        <a href="cooperation.html">合作模式</a>
+        <a href="news.html">新闻动态</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= 页面主内容区 ================= -->
+  <main class="scenarios-wrapper">
+    <!-- Hero 区域 -->
+    <section class="page-hero">
+      <div class="container page-hero-shell fade-up">
+        <div class="eyebrow">六大核心应用场景</div>
+        <h1 class="page-title">先找到真正的对象<br>再匹配最合适的保鲜技术</h1>
+        <p class="page-desc">我们不把成果抽象成冰冷的“材料术语”，而是从具体的食材痛点出发。在这里，你可以清晰地看到我们的技术在哪些场景中最容易落地、产生减损价值。</p>
+      </div>
+    </section>
+
+    <!-- 核心场景卡片网格区域 -->
+    <section class="section-cards">
+      <div class="container">
+        <div class="scenarios-grid">
+          
+          <!-- 卡片 1: 鲜果短周期保鲜 -->
+          <article class="scenario-card fade-up">
+            <div class="sc-bg-shape"></div>
+            <div class="sc-header">
+              <div class="sc-icon">
+                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.526C3 19.31 7.03 24 12 24s9-4.69 9-10.474C21 7.742 16.97 3 12 3S3 7.742 3 13.526z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3V0M12 3a5.5 5.5 0 015.5-5.5"/></svg>
+              </div>
+              <div>
+                <h3 class="sc-title">鲜果短周期保鲜</h3>
+                <p class="sc-object">芒果、草莓、百合鳞茎、高价值鲜果等</p>
+              </div>
+            </div>
+            <div class="sc-tags">
+              <span class="tag">可食保鲜涂层</span><span class="tag">活性膜</span><span class="tag">阻水复合纸</span><span class="tag">湿度响应包装</span>
+            </div>
+            <div class="sc-details">
+              <div class="detail-block">
+                <div class="detail-title">解决的核心痛点</div>
+                <ul class="detail-list">
+                  <li>延缓失水，保持果实外观和硬度</li>
+                  <li>减少霉变和腐败，显著延长货架期</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title">推荐验证场景</div>
+                <ul class="detail-list">
+                  <li>生鲜电商发货、礼盒零售包装</li>
+                  <li>产地分选与短途流通环节</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 卡片 2: 鲜切与即配食品 -->
+          <article class="scenario-card fade-up" style="transition-delay: 0.1s;">
+            <div class="sc-bg-shape"></div>
+            <div class="sc-header">
+              <div class="sc-icon">
+                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </div>
+              <div>
+                <h3 class="sc-title">鲜切与即配食品</h3>
+                <p class="sc-object">鲜切水果、轻食配料、预处理食材</p>
+              </div>
+            </div>
+            <div class="sc-tags">
+              <span class="tag">可食膜</span><span class="tag">可溶包装膜</span><span class="tag">小规格功能包装</span>
+            </div>
+            <div class="sc-details">
+              <div class="detail-block">
+                <div class="detail-title">解决的核心痛点</div>
+                <ul class="detail-list">
+                  <li>直接接触食品，安全无负担</li>
+                  <li>降低短时间内失水与切面氧化</li>
+                  <li>提升包装便捷性与差异化环保体验</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title">推荐验证场景</div>
+                <ul class="detail-list">
+                  <li>鲜切门店、轻食外卖店</li>
+                  <li>商超即配区、即食食品供应链</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 卡片 3: 生鲜零售终端 -->
+          <article class="scenario-card fade-up" style="transition-delay: 0.2s;">
+            <div class="sc-bg-shape"></div>
+            <div class="sc-header">
+              <div class="sc-icon">
+                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 0a2 2 0 100 4 2 2 0 000-4z"/></svg>
+              </div>
+              <div>
+                <h3 class="sc-title">生鲜零售终端</h3>
+                <p class="sc-object">果蔬陈列包装、高湿陈列产品、短保生鲜</p>
+              </div>
+            </div>
+            <div class="sc-tags">
+              <span class="tag">活性膜</span><span class="tag">阻水包装纸</span><span class="tag">定制保鲜方案</span>
+            </div>
+            <div class="sc-details">
+              <div class="detail-block">
+                <div class="detail-title">解决的核心痛点</div>
+                <ul class="detail-list">
+                  <li>延长货架陈列期，保持产品卖相</li>
+                  <li>显著降低门店损耗率</li>
+                  <li>提供更绿色的包装视觉表达</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title">推荐验证场景</div>
+                <ul class="detail-list">
+                  <li>大型商超、精品连锁水果店</li>
+                  <li>社区零售门店生鲜区</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 卡片 4: 高湿环境包装 -->
+          <article class="scenario-card fade-up">
+            <div class="sc-bg-shape"></div>
+            <div class="sc-header">
+              <div class="sc-icon">
+                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="sc-title">高湿环境包装</h3>
+                <p class="sc-object">高水分易返潮产品、高湿冷链流通产品</p>
+              </div>
+            </div>
+            <div class="sc-tags">
+              <span class="tag">高湿阻水复合纸</span><span class="tag">湿度响应型包装纸</span><span class="tag">阻水膜材</span>
+            </div>
+            <div class="sc-details">
+              <div class="detail-block">
+                <div class="detail-title">解决的核心痛点</div>
+                <ul class="detail-list">
+                  <li>优异的阻水防潮性能，稳定包装形态</li>
+                  <li>降低高湿环境下包材性能衰减</li>
+                  <li>兼顾环保与高强度阻水要求</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title">推荐验证场景</div>
+                <ul class="detail-list">
+                  <li>湿度波动较大的冷链仓储与运输</li>
+                  <li>需要绿色替代传统塑料的阻水场景</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 卡片 5: 肉制品与熟食短保 -->
+          <article class="scenario-card fade-up" style="transition-delay: 0.1s;">
+            <div class="sc-bg-shape"></div>
+            <div class="sc-header">
+              <div class="sc-icon">
+                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <h3 class="sc-title">肉制品与熟食短保</h3>
+                <p class="sc-object">卤味鸭脖、熟食加工、短保肉类</p>
+              </div>
+            </div>
+            <div class="sc-tags">
+              <span class="tag">精油活性包装</span><span class="tag">抑菌保鲜膜</span><span class="tag">气调协同方案</span>
+            </div>
+            <div class="sc-details">
+              <div class="detail-block">
+                <div class="detail-title">解决的核心痛点</div>
+                <ul class="detail-list">
+                  <li>长效抑菌，延缓微生物繁殖引起的腐败</li>
+                  <li>延长常温或冷藏货架期</li>
+                  <li>保持风味稳定性，提升流通能力</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title">推荐验证场景</div>
+                <ul class="detail-list">
+                  <li>连锁卤味品牌预包装</li>
+                  <li>熟食加工厂冷藏短保流通渠道</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 卡片 6: 花卉与园艺保鲜 -->
+          <article class="scenario-card fade-up" style="transition-delay: 0.2s;">
+            <div class="sc-bg-shape"></div>
+            <div class="sc-header">
+              <div class="sc-icon">
+                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+              <div>
+                <h3 class="sc-title">花卉与园艺保鲜</h3>
+                <p class="sc-object">百合鳞茎、花卉球茎、鲜活园艺产品</p>
+              </div>
+            </div>
+            <div class="sc-tags">
+              <span class="tag">湿度响应活性包装</span><span class="tag">精油复合纸</span><span class="tag">功能保鲜材料</span>
+            </div>
+            <div class="sc-details">
+              <div class="detail-block">
+                <div class="detail-title">解决的核心痛点</div>
+                <ul class="detail-list">
+                  <li>延缓根茎腐败与霉变</li>
+                  <li>抑制储藏期间水分流失与品质下降</li>
+                  <li>提高长途储运过程的存活率与稳定性</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title">推荐验证场景</div>
+                <ul class="detail-list">
+                  <li>特种农产品及球茎类产品长途储运</li>
+                  <li>现代花卉园艺供应链包装升级</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 技术匹配矩阵区域 -->
+    <section class="section-muted">
+      <div class="container">
+        <div class="section-head fade-up">
+          <h2 class="section-title">技术与场景匹配矩阵</h2>
+          <p class="section-desc" style="color:var(--text-muted);">不仅是材料创新，更是为不同流转环节量身定制的包装解决方案。</p>
+        </div>
+        <div class="table-wrapper fade-up">
+          <table>
+            <thead>
+              <tr>
+                <th>应用领域</th>
+                <th>适配技术 / 产品形态</th>
+                <th>直击核心痛点</th>
+                <th>建议切入的验证环节</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-highlight">鲜果短周期</td>
+                <td>可食涂层 / 活性膜 / 阻水复合纸</td>
+                <td>失水软化、果皮黄变、霉变腐败</td>
+                <td>产地发货短途流通、电商高溢价礼盒</td>
+              </tr>
+              <tr>
+                <td class="td-highlight">鲜切与即配</td>
+                <td>可食膜 / 可溶膜 / 小规格包装</td>
+                <td>切面氧化褐变、汁液流失、卖相急降</td>
+                <td>门店现场加工包装、轻食果切外卖</td>
+              </tr>
+              <tr>
+                <td class="td-highlight">生鲜终端</td>
+                <td>高透活性膜 / 阻水衬纸</td>
+                <td>货架期短导致损耗、包装环保诉求高</td>
+                <td>商超冷柜陈列、门店小份量独立分装</td>
+              </tr>
+              <tr>
+                <td class="td-highlight">高湿环境</td>
+                <td>高湿阻水复合纸 / 湿度响应膜</td>
+                <td>纸箱/包装吸潮软化坍塌、诱发微生物</td>
+                <td>高湿冷链物流车、温湿度波动大仓储</td>
+              </tr>
+              <tr>
+                <td class="td-highlight">熟食短保</td>
+                <td>精油活性包装 / 抑菌复合膜</td>
+                <td>微生物暴增发酸、风味散失、脂肪氧化</td>
+                <td>卤味连锁中央工厂预发、短保冷藏流通</td>
+              </tr>
+              <tr>
+                <td class="td-highlight">花卉园艺</td>
+                <td>湿度响应活性包装 / 抑菌纸</td>
+                <td>球茎内部腐败、长途运输脱水</td>
+                <td>种球储藏入库、跨区域花卉供应链调拨</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">江西雨后方舟食品科技有限公司</div>
+          <div class="footer-text">聚焦绿色保鲜包装成果转化与场景应用，致力于让真正有价值的创新被看见、被验证、被应用。</div>
+        </div>
+        <div>
+          <div class="footer-title">核心栏目</div>
+          <div class="footer-list">
+            <a href="services.html">成果与服务</a>
+            <a href="cooperation.html">合作模式</a>
+            <a href="news.html">新闻动态</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">信息入口</div>
+          <div class="footer-list">
+            <a href="contact.html">联系我们</a>
+            <a href="contact.html">合作咨询</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">说明</div>
+          <div class="footer-text">应用场景页更强调对象与问题，不把技术抽象化，而是帮助访客先理解“什么对象更适合先试”。</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 江西雨后方舟食品科技有限公司</div>
+        <div>Scenarios Page</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= 同步自 index.html 的下拉菜单等逻辑 ================= -->
+  <script>
+    // 移动端汉堡菜单及下拉交互
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navMenu = document.getElementById('navMenu');
+    const homeMenu = document.querySelector('.nav-item.has-dropdown');
+    const homeTrigger = document.getElementById('homeTrigger');
+
+    menuToggle?.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    homeTrigger?.addEventListener('click', () => {
+      if (window.innerWidth <= 920) {
+        homeMenu.classList.toggle('open');
+        homeTrigger.classList.toggle('is-open');
+        homeTrigger.setAttribute('aria-expanded', homeMenu.classList.contains('open') ? 'true' : 'false');
+      }
+    });
+
+    // 跨页锚点跳转，点击后自动收起移动端菜单
+    document.querySelectorAll('.submenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 920) {
+          navMenu.classList.remove('open');
+          homeMenu.classList.remove('open');
+          homeTrigger.classList.remove('is-open');
+          homeTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // 点击空白处收起菜单
+    document.addEventListener('click', (event) => {
+      if (window.innerWidth > 920) return;
+      if (homeMenu && !homeMenu.contains(event.target) && menuToggle && !menuToggle.contains(event.target) && navMenu && !navMenu.contains(event.target)) {
+        homeMenu.classList.remove('open');
+        homeTrigger.classList.remove('is-open');
+        homeTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // 原有的滚动浮现逻辑
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const animatedElements = document.querySelectorAll('.fade-up');
+      animatedElements.forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
